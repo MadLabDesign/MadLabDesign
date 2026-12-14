@@ -1,0 +1,120 @@
+import React, { FunctionComponent } from 'react';
+import Seo from 'components/seo/Seo';
+import { SITE_NAME } from 'content/seo';
+import { Link, Redirect, RouteComponentProps } from 'react-router-dom';
+import { Buttons } from '../../components/buttons/Button';
+import { caseStudies, findCaseStudy } from 'content/caseStudies';
+import {
+  WorkPage,
+  Inner,
+  PageTitle,
+  BackLink,
+  Lead,
+  Hero,
+  Meta,
+  Section,
+  Steps,
+  Metrics,
+  Metric,
+  Tags,
+  NextLink,
+  CtaBar,
+} from './Work.style';
+
+const CaseStudy: FunctionComponent<RouteComponentProps<{ slug: string }>> = ({
+  match,
+}) => {
+  const study = findCaseStudy(match.params.slug);
+  if (!study) return <Redirect to="/work" />;
+
+  const index = caseStudies.indexOf(study);
+  const next = caseStudies[(index + 1) % caseStudies.length];
+
+  return (
+    <WorkPage>
+      <Seo
+        title={`${study.title} | ${SITE_NAME}`}
+        description={study.summary}
+        path={`/work/${study.slug}`}
+        type="article"
+      />
+      <Inner>
+        <BackLink to="/work">← All work</BackLink>
+        <Tags>
+          {study.tags.map(tag => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </Tags>
+        <PageTitle>{study.title}</PageTitle>
+        <Lead>{study.summary}</Lead>
+
+        <Hero colors={study.gradient} image={study.cover} />
+
+        <Meta>
+          <div>
+            <dt>Client</dt>
+            <dd>{study.client}</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd>{study.role}</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd>{study.year}</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>{study.tools.join(', ')}</dd>
+          </div>
+        </Meta>
+
+        <Section>
+          <h3>The problem</h3>
+          <p>{study.problem}</p>
+        </Section>
+
+        <Section>
+          <h3>The process</h3>
+          <Steps>
+            {study.process.map(step => (
+              <li key={step.title}>
+                <h4>{step.title}</h4>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </Steps>
+        </Section>
+
+        <Section>
+          <h3>The result</h3>
+          <div>
+            <p>{study.results}</p>
+            <Metrics>
+              {study.metrics.map(metric => (
+                <Metric key={metric.label}>
+                  <strong>{metric.value}</strong>
+                  <span>{metric.label}</span>
+                </Metric>
+              ))}
+            </Metrics>
+          </div>
+        </Section>
+
+        <NextLink to={`/work/${next.slug}`}>
+          <small>Next project</small>
+          <strong>{next.title}</strong>
+        </NextLink>
+
+        <CtaBar>
+          <p>Like what you see?</p>
+          <Link to="/contact">
+            <Buttons className="ripple">Work with me</Buttons>
+          </Link>
+        </CtaBar>
+      </Inner>
+    </WorkPage>
+  );
+};
+
+export default CaseStudy;

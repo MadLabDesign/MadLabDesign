@@ -1,0 +1,37 @@
+/* Night (default) and Day colour sets. Components read these through the
+   tokens in theme/colors.ts, so a theme is just a different set of values. */
+:root {
+  color-scheme: dark;
+  --c-black: #000000;
+  --c-code-bg: #0d0d12;
+  --c-border: #484b5d;
+  --c-white: #ffffff;
+  --c-white-light: rgba(255, 255, 255, 0.4);
+  --c-white-body: rgba(255, 255, 255, 0.78);
+  --c-white-faint: rgba(255, 255, 255, 0.15);
+  --c-white-wash: rgba(255, 255, 255, 0.08);
+  --c-gray-light: #bfbfbf;
+  --blend-title: screen;
+}
+
+:root[data-theme='day'] {
+  color-scheme: light;
+  --c-black: #ffffff;
+  --c-code-bg: #f1f1f5;
+  --c-border: #cfd2dc;
+  --c-white: #15151b;
+  --c-white-light: rgba(21, 21, 27, 0.62);
+  --c-white-body: rgba(21, 21, 27, 0.84);
+  --c-white-faint: rgba(21, 21, 27, 0.2);
+  --c-white-wash: rgba(21, 21, 27, 0.07);
+  --c-gray-light: #6b6b75;
+  --blend-title: normal;
+}
+
+/* Fade between modes when the switch is used (not on first load) */
+html.theme-fade,
+html.theme-fade body,
+html.theme-fade * {
+  transition: background-color 0.4s ease, color 0.4s ease,
+    border-color 0.4s ease !important;
+}

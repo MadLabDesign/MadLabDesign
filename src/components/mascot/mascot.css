@@ -1,0 +1,47 @@
+
+  
+  
+  #face > path:nth-child(1) {
+    fill: #A8A3AA;
+    stroke: #000000;
+  }
+  #face > path:nth-child(2) {
+    fill: #A8A3AA;
+  }
+  .animatedConatiner {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  text-align: justify;
+  z-index: 0;
+  font-size: 20em;
+  line-height: 0.9em;
+  font-weight: 800;
+
+}
+.animatedConatiner > svg {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  max-width: 800px;
+  transform-origin: 0% 0%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 10em;
+}
+
+/* On phones the mascot sits behind the copy, so soften it for legibility */
+@media screen and (max-width: 767px) {
+  .animatedConatiner > svg {
+    opacity: 0.55;
+  }
+}
+
+/* Day mode: keep the mascot as a soft watermark behind the text */
+html[data-theme='day'] .animatedConatiner > svg {
+  opacity: 0.16;
+}

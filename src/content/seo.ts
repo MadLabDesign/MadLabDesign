@@ -1,0 +1,64 @@
+// Single source of truth for page titles and descriptions.
+// Used by the <Seo> component in the browser AND by the build (vite.config.ts)
+// to write a correct <head> into each page's static HTML. Keep this file free
+// of imports so the build can load it directly.
+
+export const SITE_URL = 'https://madlab.design';
+export const SITE_NAME = 'MadLab Design';
+export const OG_IMAGE = '/og-image.png';
+
+export interface PageMeta {
+  path: string;
+  title: string;
+  description: string;
+  /** Keep out of search results */
+  noindex?: boolean;
+}
+
+export const pages: PageMeta[] = [
+  {
+    path: '/',
+    title: 'MadLab Design | UX/UI Designer & Front-end Developer, Cape Town',
+    description:
+      'Blaine Lingard is a senior software engineer and UX/UI designer in Cape Town, South Africa, with 15+ years building e-commerce products from design to production code.',
+  },
+  {
+    path: '/about',
+    title: 'About Blaine Lingard | MadLab Design',
+    description:
+      'Senior Software Engineer at OneDayOnly, leading front-end decisions for a platform with ~2M monthly visitors. Design roots, React and TypeScript, based in Cape Town.',
+  },
+  {
+    path: '/work',
+    title: 'Work & Case Studies | MadLab Design',
+    description:
+      'Case studies from a front-end engineer and UX designer: faster page loads, payment integrations, contract e-signing and mobile app UX.',
+  },
+  {
+    path: '/blog',
+    title: 'Blog | MadLab Design',
+    description:
+      'Short write-ups on design, front-end code and building for e-commerce.',
+  },
+  {
+    path: '/freebies',
+    title: 'Free CSS Gradients & Resources | MadLab Design',
+    description:
+      'Free stuff for your next project: pick a CSS gradient, copy the code and drop it straight in.',
+  },
+  {
+    path: '/contact',
+    title: 'Contact Blaine Lingard | MadLab Design',
+    description:
+      'Get in touch about a project, a role, or just to say hi. Based in Cape Town, working with teams worldwide.',
+  },
+  {
+    path: '/menu',
+    title: 'Menu | MadLab Design',
+    description: 'Site menu.',
+    noindex: true,
+  },
+];
+
+export const findPage = (path: string) =>
+  pages.find(page => page.path === path);
