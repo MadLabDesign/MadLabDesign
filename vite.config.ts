@@ -21,6 +21,13 @@ const CSP = [
   "form-action 'self'",
 ].join('; ');
 
+// Version shown in the footer, e.g. "1.2". Bump "version" in package.json
+// (npm version minor) before a deploy to change it.
+const BUILD_VERSION = JSON.parse(fs.readFileSync('./package.json', 'utf8'))
+  .version.split('.')
+  .slice(0, 2)
+  .join('.');
+
 let resolved: ResolvedConfig;
 
 const escapeHtml = (text: string) =>
@@ -175,6 +182,7 @@ export default defineConfig(({ command }) => ({
     tsconfigPaths(),
     siteSetup(),
   ],
+  define: { __BUILD_VERSION__: JSON.stringify(BUILD_VERSION) },
   server: { port: 3000, open: false },
   preview: { port: 5055 },
   build: { outDir: 'build', sourcemap: false, target: 'es2019' },
