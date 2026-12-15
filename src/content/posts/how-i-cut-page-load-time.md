@@ -1,37 +1,34 @@
 ---
 title: How I cut page load time from about 4s to about 1.5s
-date: 2026-01-15
-summary: [One sentence on what you changed and what it did for a site with around 2 million visitors a month.]
+date: 2026-12-16
+summary: A new front-end architecture for a daily-deals site with around 2 million visitors a month took the average page load from about 4 seconds to about 1.5.
 tags: performance, e-commerce
-draft: true
 ---
 
-> **This is a draft outline, shown only while developing.** Replace each prompt
-> with your own words, delete this note, then remove the `draft: true` line
-> from the top of the file to publish.
+On a daily-deals site, shoppers decide fast. A deal can be live for a single day, so every second a page spends loading is a second someone can spend deciding to go elsewhere. That was the situation at OneDayOnly, a platform with around 2 million visitors a month, and it is why page speed became the most important thing I worked on.
 
 ## The problem
 
-[What did the old site feel like to use? How slow was it, on which pages, and
-how did you measure it?]
+The site worked, but it felt slower than it should have, and it was getting harder for the team to change without making it slower still. Pages took about 4 seconds to load on average. For a business built on quick decisions, that is a long time to ask people to wait.
 
-## What was actually slow
+## The approach
 
-[The two or three biggest causes you found. Say how you found them: the tools
-you used and what they showed.]
+I led the front-end technical decisions and created a new architecture and framework for the website. The goal had two halves that depend on each other: make the pages faster, and make the code something the team could keep building on without undoing the gains.
 
-## What I changed
+Speed that only lasts until the next release is not really speed, so the architecture came with structure the whole team could follow, not just a one-off clean-up.
 
-1. [Change one, and why you picked it.]
-2. [Change two.]
-3. [Change three.]
+## Keeping it fast
+
+A fast site stays fast only if the way you ship changes is sound. Alongside the new framework I set up the process from ticket to release:
+
+1. New features start as Figma prototypes that I build and demo to the business, so decisions are made on something people can click before any code is written.
+2. Every change goes through code review and QA.
+3. Releases use a Git cherry-pick deployment workflow, so only what has been reviewed and approved goes live.
 
 ## The result
 
-The average page load went from about 4 seconds to about 1.5 seconds on a
-platform with around 2 million visitors a month. [Add anything else you
-measured: bounce rate, conversion, search ranking.]
+The average page load went from about 4 seconds to about 1.5 seconds, on a platform with around 2 million visitors a month. Pages now load in roughly a third of the time they used to, and the team has a clear, repeatable way to keep delivering on top of it.
 
-## What I'd do differently
+## What I took from it
 
-[One honest lesson. Readers trust this part most.]
+Performance is not a one-time task. The architecture got the numbers down, but the review and release process is what keeps them there. If I started again, I would treat both as one project from day one.

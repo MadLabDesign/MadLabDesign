@@ -26,7 +26,8 @@
     "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -b develop -d build",
-    "deploy:ftp": "npm run build && sh deploy/lftp.sh",
+    "deploy:ftp": "npm version minor --no-git-tag-version && npm run build && sh deploy/lftp.sh",
+    "deploy:ftp:major": "npm version major --no-git-tag-version && npm run build && sh deploy/lftp.sh",
     "deploy:ftp:dry": "sh deploy/lftp.sh --dry-run",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\""
