@@ -5,7 +5,6 @@
 
 import { home, about, howIWork, contact, CONTACT_EMAIL, CV_PATH } from './copy';
 import { caseStudies } from './caseStudies';
-import { gradients } from './gradients';
 import { freebies } from './freebies';
 
 export interface NoscriptPost {
@@ -130,14 +129,10 @@ ${markdownToHtml(post.body)}`;
   }
   if (path === '/freebies') {
     return `<h1>Freebies</h1>
-<p>Free stuff for your next project. Pick a gradient, copy the CSS and drop it straight in.</p>
+<p>Free stuff for your next project. Grab a download and make it yours.</p>
 <h2>Downloads</h2>
 <ul>${freebies
       .map(f => `<li><a href="${f.href}" download>${esc(f.title)}</a>: ${esc(f.description)}</li>`)
-      .join('')}</ul>
-<h2>Free CSS gradients</h2>
-<ul>${gradients
-      .map(g => `<li>${esc(g.name)}: <code>${esc(g.css)}</code></li>`)
       .join('')}</ul>`;
   }
   if (path === '/contact') {

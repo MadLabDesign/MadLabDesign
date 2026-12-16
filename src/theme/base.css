@@ -23,6 +23,16 @@ html {
   overflow-y: scroll;
   text-rendering: optimizeLegibility;
   text-size-adjust: 100%;
+  /* No sideways panning on touch screens */
+  overscroll-behavior-x: none;
+}
+/* iOS Safari ignores overflow-x on html alone, so lock the body too.
+   clip (where supported) does not create a scroll container. */
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
 }
 body,
 h1,

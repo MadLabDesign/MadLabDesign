@@ -43,9 +43,9 @@ export const pages: PageMeta[] = [
   },
   {
     path: '/freebies',
-    title: 'Free CSS Gradients & Resources | MadLab Design',
+    title: 'Free Downloads & Resources | MadLab Design',
     description:
-      'Free stuff for your next project: pick a CSS gradient, copy the code and drop it straight in.',
+      'Free stuff for your next project: wallpapers and downloads you can grab and use.',
   },
   {
     path: '/contact',

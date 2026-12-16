@@ -191,3 +191,70 @@ export const Prose = styled.div`
     text-align: left;
   }
 `;
+
+export const ShareBar = styled.div`
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid ${colors.secondary};
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  p {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2rem;
+    color: ${colors.whiteLight};
+    margin: 0 0.6rem 0 0;
+  }
+  a,
+  button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    color: ${colors.white};
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.3s;
+    svg {
+      width: 1.4rem;
+      height: 1.4rem;
+      fill: currentColor;
+    }
+    &::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: calc(100% + 0.6rem);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.35rem 0.7rem;
+      white-space: nowrap;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15rem;
+      color: ${colors.white};
+      background: ${colors.secondary};
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    &:hover,
+    &:focus-visible {
+      color: ${colors.primary};
+    }
+    &:focus-visible {
+      outline: 2px solid ${colors.primary};
+      outline-offset: 2px;
+    }
+    &:hover::after,
+    &:focus-visible::after {
+      opacity: 1;
+    }
+  }
+`;

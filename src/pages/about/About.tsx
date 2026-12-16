@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, useRef } from 'react';
 import PageSeo from 'components/seo/PageSeo';
 import {
   AboutContainer,
@@ -6,6 +6,7 @@ import {
   AboutLeft,
   ProfileImage,
   HowIWork,
+  ScrollDown,
 } from './About.style';
 import { SubTitle } from 'components/typography/SubTitle';
 import { Buttons } from '../../components/buttons/Button';
@@ -14,6 +15,8 @@ import { about, howIWork, CV_PATH } from 'content/copy';
 interface IAboutProps {}
 
 const About: FC<IAboutProps> = props => {
+  const nextSection = useRef<HTMLElement>(null);
+
   return (
     <AboutContainer>
       <PageSeo path="/about" />
@@ -24,8 +27,23 @@ const About: FC<IAboutProps> = props => {
           </SubTitle>
           <p className="intro animated slideInUp delay-0.3s">{about.intro}</p>
         </div>
+        <ScrollDown
+          type="button"
+          aria-label="Scroll down to the next section"
+          onClick={() =>
+            nextSection.current &&
+            nextSection.current.scrollIntoView({ behavior: 'smooth' })
+          }
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </ScrollDown>
       </AboutLeft>
-      <AboutRight className="animated slideInRight delay-0.8s">
+      <AboutRight
+        ref={nextSection}
+        className="animated slideInRight delay-0.8s"
+      >
         <>
           <br />
           <br />

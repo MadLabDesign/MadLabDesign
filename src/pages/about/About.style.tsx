@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 import img from '../../assets/images/buddy-and-me.jpg';
 import meImg from '../../assets/images/me-bw.webp';
@@ -121,12 +121,67 @@ export const AboutLeft = styled.section`
   }
   ${media.mobile} {
     padding: 5rem 1.5rem 2rem;
+    /* Full screen height (dvh follows the mobile browser bar) */
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    position: relative;
     p.intro {
       font-size: 1.2rem;
     }
   }
   ${media.tabletUp} {
     width: 35%;
+  }
+`;
+
+const nudge = keyframes`
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(0.5rem); }
+`;
+
+/** Phones only: chevron at the bottom of the hero that scrolls to the next section */
+export const ScrollDown = styled.button`
+  display: none;
+  ${media.mobile} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 50%;
+    bottom: 1.5rem;
+    transform: translateX(-50%);
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: ${colors.white};
+    cursor: pointer;
+    svg {
+      width: 2rem;
+      height: 2rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      animation: ${nudge} 1.6s ease-in-out infinite;
+      filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.8));
+    }
+    &:hover,
+    &:focus-visible {
+      color: ${colors.primary};
+    }
+    &:focus-visible {
+      outline: 2px solid ${colors.primary};
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      svg {
+        animation: none;
+      }
+    }
   }
 `;
 

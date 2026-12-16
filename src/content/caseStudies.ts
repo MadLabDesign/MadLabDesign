@@ -160,6 +160,7 @@ export const caseStudies: CaseStudyData[] = [
     tools: ['HTML', 'CSS', 'JavaScript', 'Custom CMS'],
     summary:
       'Designed and helped build three lottery sites, and created the company’s own brand, website and CMS.',
+    cover: '/work/lottostar.png',
     gradient: ['#ec008c', '#3d444b'],
     problem:
       'Ripple Digital needed distinctive, easy-to-use websites for its lottery clients, and a strong identity of its own.',
