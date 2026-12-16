@@ -22,7 +22,7 @@ export const HomePage = styled.div`
   }
   ${media.mobile} {
     padding-top: 5rem; /* clear the fixed header */
-    padding-bottom: 1rem;
+    padding-bottom: 1.5rem;
     /* Lock to exactly one screen (dvh ignores the collapsing browser bar) so
        the page never scrolls. Spacing below is tuned to fit small phones. */
     flex-wrap: nowrap;
@@ -30,7 +30,8 @@ export const HomePage = styled.div`
     height: 100dvh;
     min-height: 0;
     overflow: hidden;
-    justify-content: space-evenly;
+    /* Heading copy at the top, blurb at the bottom, mascot clear in between */
+    justify-content: flex-start; /* blurb is pushed down by margin-top: auto */
   }
 
   &.page-enter {
@@ -135,6 +136,7 @@ export const HomeRightContainer = styled.div`
   }
   ${media.mobile} {
     padding: 0 1.25rem;
+    margin-top: auto; /* sit at the bottom of the screen */
   }
   .title-blurb {
     font-family: ${fonts.body};
