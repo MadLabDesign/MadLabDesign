@@ -148,7 +148,7 @@ ${markdownToHtml(post.body)}`;
   }
   if (path === '/privacy') {
     return `<h1>Privacy policy</h1>
-<p>This site collects contact-form details you send, and, only if you accept, Google Analytics data. Questions or POPIA requests: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>. Enable JavaScript to read the full policy.</p>`;
+<p>This site collects contact-form details you send, and Google Analytics data (you can opt out on the full policy page). Questions or POPIA requests: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>. Enable JavaScript to read the full policy.</p>`;
   }
   return '';
 };

@@ -1,11 +1,9 @@
 /**
- * Google Analytics 4, loaded only after a visitor accepts (POPIA).
- * Nothing is requested from Google until consent is given.
+ * Google Analytics 4. Loads for everyone (legitimate interests under POPIA)
+ * unless the visitor has opted out on the privacy page.
  */
 export const GA_ID = 'G-6W6J3PP679';
 const KEY = 'analytics-consent';
-
-type Choice = 'granted' | 'denied' | null;
 
 declare global {
   interface Window {
@@ -14,28 +12,30 @@ declare global {
   }
 }
 
-export const getConsent = (): Choice => {
+export const isOptedOut = (): boolean => {
   try {
-    const v = localStorage.getItem(KEY);
-    return v === 'granted' || v === 'denied' ? v : null;
+    return localStorage.getItem(KEY) === 'denied';
   } catch {
-    return null;
+    return false;
   }
 };
 
-export const setConsent = (choice: 'granted' | 'denied') => {
+export const setOptOut = (optOut: boolean) => {
   try {
-    localStorage.setItem(KEY, choice);
+    if (optOut) localStorage.setItem(KEY, 'denied');
+    else localStorage.removeItem(KEY);
   } catch {
     /* storage unavailable: choice lasts for this visit only */
   }
-  if (choice === 'granted') loadAnalytics();
+  // Takes effect immediately for this visit as well
+  (window as any)[`ga-disable-${GA_ID}`] = optOut;
+  if (!optOut) loadAnalytics();
 };
 
 let loaded = false;
 
 export const loadAnalytics = () => {
-  if (loaded || typeof document === 'undefined') return;
+  if (loaded || isOptedOut() || typeof document === 'undefined') return;
   loaded = true;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() {
@@ -54,7 +54,7 @@ export const loadAnalytics = () => {
 };
 
 export const trackPageView = () => {
-  if (!window.gtag) return;
+  if (!window.gtag || isOptedOut()) return;
   window.gtag('event', 'page_view', {
     page_path: window.location.pathname + window.location.search,
     page_location: window.location.href,
