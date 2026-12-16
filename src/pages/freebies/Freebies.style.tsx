@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import { colors, fonts, media } from 'theme';
 export const SectionTitle = styled.h2`
@@ -44,7 +44,7 @@ export const GradientCard = styled.article`
   }
 `;
 
-export const CopyButton = styled.button`
+const actionStyles = css`
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.2rem;
@@ -62,12 +62,24 @@ export const CopyButton = styled.button`
   }
 `;
 
-export const DownloadCard = styled.a`
-  display: block;
+export const CopyButton = styled.button`
+  ${actionStyles}
+`;
+
+/** Same look as CopyButton, for the download link */
+export const ActionLink = styled.a`
+  ${actionStyles}
+  display: inline-block;
+  text-decoration: none;
+  line-height: normal;
+`;
+
+export const DownloadCard = styled.div`
+  display: flex;
+  flex-direction: column;
   padding: 1.5rem;
   border: 1px solid ${colors.secondary};
   color: inherit;
-  text-decoration: none;
   transition: border-color 0.3s;
   &:hover {
     border-color: ${colors.primary};
@@ -88,5 +100,39 @@ export const DownloadCard = styled.a`
     font-family: ${fonts.bodyLight};
     color: ${colors.whiteLight};
     margin: 0;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    margin-bottom: 1rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+`;
+
+
+export const Lightbox = styled.div`
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.88);
+  img {
+    max-width: 100%;
+    max-height: calc(100vh - 8rem);
+    max-height: calc(100dvh - 8rem);
+    object-fit: contain;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
   }
 `;

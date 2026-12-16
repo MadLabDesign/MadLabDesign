@@ -24,13 +24,13 @@ const Menu: FunctionComponent<IMenuProps> = props => {
             </Link>
           </li>
           <li>
-            <Link to={'/about'} className="effect-underline">
-              About
+            <Link to={'/work'} className="effect-underline">
+              Work
             </Link>
           </li>
           <li>
-            <Link to={'/work'} className="effect-underline">
-              Work
+            <Link to={'/about'} className="effect-underline">
+              About
             </Link>
           </li>
           <li>

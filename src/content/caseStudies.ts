@@ -1,6 +1,7 @@
 // Case studies drafted from Blaine_Lingard_CV_2026-v3.pdf.
-// Facts and numbers come straight from the CV. Anything in [square brackets]
-// is a prompt for detail only you know: fill it in, or delete the sentence.
+// Facts and numbers come straight from the CV. Only add detail you can stand
+// behind, and never leave [placeholder] notes in these strings: they show on
+// the live page.
 // Add a `cover` image (import it at the top) to replace the gradient.
 
 export interface Metric {
@@ -36,17 +37,26 @@ export const caseStudies: CaseStudyData[] = [
     year: '2022 – Present',
     role: 'Senior Software Engineer, leading frontend technical decisions',
     tags: ['E-commerce', 'Architecture', 'Performance'],
-    tools: ['Figma', 'Git', 'Payment gateways'],
+    tools: [
+      'React',
+      'Next.js',
+      'TypeScript',
+      'Redux',
+      'styled-components',
+      'Figma',
+      'Git',
+      'Payment gateways',
+    ],
     summary:
       'A new front-end architecture and framework that cut page load time from about 4 seconds to about 1.5.',
     gradient: ['#ec008c', '#1a0014'],
     problem:
-      'OneDayOnly is a daily-deals platform with around 2 million monthly visitors, where shoppers decide quickly and slow pages cost sales. The site needed a faster, more maintainable front end that the team could keep building on. [Add: what was slowing the old site down?]',
+      'OneDayOnly is a daily-deals platform with around 2 million monthly visitors, where shoppers decide quickly and slow pages cost sales. The site needed a faster, more maintainable front end that the team could keep building on.',
     process: [
       {
         title: 'Architect',
         text:
-          'I led the frontend technical decisions and created the new architecture and framework for the website. [Add: the key choices you made and why.]',
+          'I led the frontend technical decisions and created the new architecture and framework for the website.',
       },
       {
         title: 'Prototype',
@@ -79,7 +89,7 @@ export const caseStudies: CaseStudyData[] = [
       'A contract builder and e-signing app, plus a retention idea that cut cancellations by 13%.',
     gradient: ['#484B5D', '#0b0b12'],
     problem:
-      'ApproveMe needed a product that let people build contracts and sign them online, and a customer-facing web presence that felt like one brand. Its marketing sites were spread across several separate WordPress installs. [Add: who the customers were and what they struggled with.]',
+      'ApproveMe needed a product that let people build contracts and sign them online, and a customer-facing web presence that felt like one brand. Its marketing sites were spread across several separate WordPress installs.',
     process: [
       {
         title: 'Build the app',
@@ -116,12 +126,12 @@ export const caseStudies: CaseStudyData[] = [
       'Clearer app flows, a brand guide, a style library and prototypes that were used in CEO and investor presentations.',
     gradient: ['#3d444b', '#ec008c'],
     problem:
-      'SnapScan is a mobile payments app, where the interface has to feel quick, clear and trustworthy. The app needed its flows improved and a consistent visual system. [Add: what was confusing or inconsistent before?]',
+      'SnapScan is a mobile payments app, where the interface has to feel quick, clear and trustworthy. The app needed its flows improved and a consistent visual system.',
     process: [
       {
         title: 'Map the flows',
         text:
-          'I reworked the site and app flows so that common tasks were easier to follow. [Add: one example flow you improved.]',
+          'I reworked the site and app flows so that common tasks were easier to follow.',
       },
       {
         title: 'Create the system',
@@ -152,12 +162,12 @@ export const caseStudies: CaseStudyData[] = [
       'Designed and helped build three lottery sites, and created the company’s own brand, website and CMS.',
     gradient: ['#ec008c', '#3d444b'],
     problem:
-      'Ripple Digital needed distinctive, easy-to-use websites for its lottery clients, and a strong identity of its own. [Add: what the clients wanted from their sites.]',
+      'Ripple Digital needed distinctive, easy-to-use websites for its lottery clients, and a strong identity of its own.',
     process: [
       {
         title: 'Design',
         text:
-          'I designed PlayHugeLottos.com, LottoStar.com and LottoRewards.com. [Add: what made each site different.]',
+          'I designed PlayHugeLottos.com, LottoStar.com and LottoRewards.com.',
       },
       {
         title: 'Build',

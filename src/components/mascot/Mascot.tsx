@@ -1,27 +1,10 @@
-import React, { useCallback } from 'react';
-import { useSpring, animated as a } from 'react-spring';
+import React from 'react';
 import './mascot.css';
 
 const Mascot = () => {
-  // react-spring v8's types don't cover array interpolation, so loosen them here
-  const [{ xy }, set]: any = useSpring(() => ({ st: 0, xy: [0, 0] }));
-  const interpBg = xy.interpolate(
-    (x: number, y: number) =>
-      `perspective(400px) rotateY(${x / 60}deg) rotateX(${-y /
-        60}deg) translate3d(-50%, -50%, 0)`,
-  );
-  const onMove = useCallback(
-    ({ clientX: x, clientY: y }: React.MouseEvent) =>
-      set({ xy: [x - window.innerWidth / 2, y - window.innerHeight / 2] }),
-    [set],
-  );
-  const onScroll = useCallback(
-    (e: any) => set({ st: e.target.scrollTop / 30 }),
-    [set],
-  );
   return (
-    <div className="animatedConatiner" onMouseMove={onMove} onScroll={onScroll}>
-      <a.svg style={{ transform: interpBg }} viewBox="0 0 407 322">
+    <div className="animatedConatiner">
+      <svg style={{ transform: 'translate(-50%, -50%)' }} viewBox="0 0 407 322">
         {/* start */}
         <g id="bubble-bg" transform={'translate(0 39)'} opacity=".1">
           <g id="Path">
@@ -184,7 +167,7 @@ const Mascot = () => {
             id="Path"
           />
         </g>
-      </a.svg>
+      </svg>
     </div>
   );
 };

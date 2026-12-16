@@ -6,9 +6,11 @@ import pillButtonGroup from 'components/buttons/PillButtonGroup';
 import CareerForm from './forms/CareerForm';
 import WorkForm from './forms/WorkForm';
 import DefaultForm from './forms/DefaultForm';
+import { contact } from 'content/copy';
 export const TAB = {
-  WORK: 0,
-  CAREER: 1,
+  // Same order as the tab labels in content/copy.ts (contact.options)
+  CAREER: 0, // Hiring for a role
+  WORK: 1, // Freelance project
   DEFAULT: 2,
 };
 interface Props {
@@ -25,7 +27,7 @@ interface PillButtonGroupProps {
   offset?: number;
   visible?: boolean;
 }
-const tabItems = ['Work with us', 'Careers', 'Just say hi'];
+const tabItems = contact.options;
 const ContactOptions: FunctionComponent<Props> = ({ onChangeTab }) => {
   const [selectedTabIndex, setSelectedTabIndex] = useState(0);
   const [offset, setOffset] = useState(0);

@@ -7,7 +7,7 @@ const ENDPOINT = 'https://api.web3forms.com/submit';
 /** Humans need longer than this to fill in a form; bots usually don't. */
 export const MIN_FILL_MS = 4000;
 
-const MAX_LINKS = 2;
+const MAX_LINKS = 3;
 
 export interface ContactPayload {
   subject: string;

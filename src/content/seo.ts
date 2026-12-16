@@ -18,9 +18,9 @@ export interface PageMeta {
 export const pages: PageMeta[] = [
   {
     path: '/',
-    title: 'MadLab Design | UX/UI Designer & Front-end Developer, Cape Town',
+    title: 'Blaine Lingard | Senior Front-end Engineer & UX/UI Designer, Cape Town',
     description:
-      'Blaine Lingard is a senior software engineer and UX/UI designer in Cape Town, South Africa, with 15+ years building e-commerce products from design to production code.',
+      'Senior front-end engineer and UX/UI designer in Cape Town. 15+ years planning, designing and shipping fast e-commerce products with React, Next.js and TypeScript.',
   },
   {
     path: '/about',

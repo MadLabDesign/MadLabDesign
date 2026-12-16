@@ -4,23 +4,23 @@ import ContactForm, { FieldConfig } from './ContactForm';
 const rows: FieldConfig[][] = [
   [
     { name: 'name', label: 'Name', required: true },
-    { name: 'title', label: 'Current title' },
-    { name: 'company', label: 'Current company' },
+    { name: 'title', label: 'Your title' },
+    { name: 'company', label: 'Company' },
   ],
   [
     { name: 'email', label: 'Email', type: 'email', required: true },
-    { name: 'portfolio', label: 'Portfolio or LinkedIn' },
-    { name: 'available_from', label: 'Available from' },
+    { name: 'role_link', label: 'Link to the role' },
+    { name: 'start_date', label: 'Desired start date' },
   ],
 ];
 
 const CareerForm: FunctionComponent = () => (
   <ContactForm
-    subject="New careers enquiry from madlab.design"
+    subject="New role enquiry from madlab.design"
     rows={rows}
     messageField={{
-      name: 'introduction',
-      label: 'Tell us about yourself',
+      name: 'role_details',
+      label: 'Tell me about the role',
       type: 'textarea',
       required: true,
     }}

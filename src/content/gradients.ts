@@ -59,6 +59,6 @@ export const gradients: Gradient[] = [
   },
   {
     name: 'Japan Blush',
-    css: 'linear-gradient(-20deg, #ddd6f3 0%, #faaca8 100%, #faaca8 100%)',
+    css: 'linear-gradient(-20deg, #ddd6f3 0%, #faaca8 100%)',
   },
 ];

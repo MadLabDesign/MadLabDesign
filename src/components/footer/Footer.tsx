@@ -8,7 +8,7 @@ export default class Footer extends React.Component<IFooterProps, any> {
     return (
       <>
         <MenuFooter>
-          Copyright MadLabDesign 2022 Design by MadLab Design
+          Copyright MadLabDesign {new Date().getFullYear()} Design by MadLab Design
           <br />
           <small>Version {__BUILD_VERSION__}</small>
         </MenuFooter>

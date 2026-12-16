@@ -71,7 +71,9 @@ export const loadPosts = (): Promise<Post[]> => {
     ).then(posts =>
       posts
         .filter(post => !import.meta.env.PROD || !post.draft)
-        .sort((a, b) => (a.date < b.date ? 1 : -1)),
+        // Newest first. Same-day posts: give the later one a time in its date,
+        // e.g. 2026-12-16T15:00:00+02:00
+        .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0)),
     );
   }
   return cache;

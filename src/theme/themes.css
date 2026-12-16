@@ -6,7 +6,7 @@
   --c-code-bg: #0d0d12;
   --c-border: #484b5d;
   --c-white: #ffffff;
-  --c-white-light: rgba(255, 255, 255, 0.4);
+  --c-white-light: rgba(255, 255, 255, 0.75);
   --c-white-body: rgba(255, 255, 255, 0.78);
   --c-white-faint: rgba(255, 255, 255, 0.15);
   --c-white-wash: rgba(255, 255, 255, 0.08);
@@ -20,7 +20,7 @@
   --c-code-bg: #f1f1f5;
   --c-border: #cfd2dc;
   --c-white: #15151b;
-  --c-white-light: rgba(21, 21, 27, 0.62);
+  --c-white-light: rgba(21, 21, 27, 0.75);
   --c-white-body: rgba(21, 21, 27, 0.84);
   --c-white-faint: rgba(21, 21, 27, 0.2);
   --c-white-wash: rgba(21, 21, 27, 0.07);

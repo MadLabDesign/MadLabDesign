@@ -6,6 +6,7 @@ import { Buttons } from 'components/buttons/Button';
 import { sendContactEmail, looksLikeSpam, MIN_FILL_MS } from 'lib/sendEmail';
 
 import { colors, fonts } from 'theme';
+import { contact, CONTACT_EMAIL, LINKEDIN_URL } from 'content/copy';
 export interface FieldConfig {
   name: string;
   label: string;
@@ -27,7 +28,7 @@ interface Props {
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const ContactForm: FunctionComponent<Props> = ({
-  title = 'Get in Touch',
+  title = contact.heading,
   subject,
   rows,
   messageField,
@@ -91,6 +92,7 @@ const ContactForm: FunctionComponent<Props> = ({
       validateMessages={validateMessages}
     >
       <Title>{title}</Title>
+      <Intro>{contact.intro}</Intro>
       {rows.map((row, index) => (
         <div className="columns is-desktop" key={index}>
           {row.map(field => (
@@ -121,6 +123,15 @@ const ContactForm: FunctionComponent<Props> = ({
           {feedback}
         </Feedback>
       )}
+      <Fallback>
+        {contact.fallbackPrefix}{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>,{' '}
+        {contact.fallbackMiddle}{' '}
+        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+          {contact.fallbackLinkedIn}
+        </a>
+        .
+      </Fallback>
     </StyledForm>
   );
 };
@@ -154,6 +165,21 @@ const StyledForm = styled(Form)`
   box-sizing: border-box;
   @media screen and (max-width: 767px) {
     padding: 0 8px;
+  }
+`;
+
+const Intro = styled.p`
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 1.5rem;
+  color: ${colors.whiteLight};
+`;
+
+const Fallback = styled.p`
+  text-align: center;
+  margin-top: 1rem;
+  a {
+    color: ${colors.primary};
   }
 `;
 

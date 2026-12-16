@@ -44,9 +44,10 @@ export const HomePage = styled.div`
   h3 {
     ${media.mobile} {
       padding: 0 1rem;
-      line-height: 2;
+      line-height: 1.9;
       margin-bottom: 0.5rem;
-      letter-spacing: 0.2rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.12rem;
     }
   }
 
@@ -89,7 +90,7 @@ export const HomePage = styled.div`
     flex-wrap: nowrap;
     justify-content: space-between;
     .content__title {
-      font-size: 2.8rem;
+      font-size: 2.4rem;
       text-align: left;
       max-width: 600px;
       margin: 0;
@@ -138,26 +139,23 @@ export const HomeRightContainer = styled.div`
     padding: 0 1.25rem;
     margin-top: auto; /* sit at the bottom of the screen */
   }
-  .title-blurb {
-    font-family: ${fonts.body};
-    font-size: 1rem;
-    display: block;
-    float: right;
-    line-height: 0.2;
-    letter-spacing: 0.1rem;
-    color: ${colors.white};
-    z-index: 1;
-    margin-bottom: 0.8rem;
+  .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: flex-end;
     clear: both;
+    padding-top: 1rem;
     ${media.tabletDown} {
-      text-align: center;
-      font-size: 0.8rem;
-      float: none;
+      justify-content: center;
     }
     ${media.mobile} {
-      line-height: 1.7 !important;
-      font-size: clamp(0.72rem, 3.3vw, 0.85rem);
-      margin-bottom: 0.6rem;
+      padding-top: 0.6rem;
+      button {
+        padding: 6px 22px;
+        font-size: 14px;
+        height: auto;
+      }
     }
   }
   .desc {
@@ -169,6 +167,7 @@ export const HomeRightContainer = styled.div`
     line-height: 1.8em;
     z-index: 1;
     color: ${colors.whiteLight};
+    text-shadow: 0 0 8px ${colors.black}, 0 0 16px ${colors.black};
     ${media.tabletDown} {
       text-align: center;
       font-size: 0.8rem;

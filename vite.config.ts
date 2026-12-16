@@ -5,6 +5,7 @@ import fs from 'fs';
 import path from 'path';
 import { pages, SITE_URL } from './src/content/seo';
 import { caseStudies } from './src/content/caseStudies';
+import { noscriptHtml, NoscriptPost } from './src/content/noscript';
 
 // Content security policy. Only added to production builds: Vite's dev server
 // needs inline scripts and a websocket for hot reloading.
@@ -44,6 +45,8 @@ interface RouteMeta {
   noindex?: boolean;
   type?: 'website' | 'article';
   lastmod?: string;
+  /** Post body, used for the no-JavaScript copy */
+  post?: NoscriptPost;
 }
 
 /** Published blog posts, read from the Markdown front matter */
@@ -69,13 +72,27 @@ const readPosts = (root: string): RouteMeta[] => {
         type: 'article' as const,
         lastmod: meta.date,
         draft: meta.draft === 'true',
+        post: {
+          slug,
+          title: meta.title || slug,
+          date: meta.date || '',
+          summary: meta.summary || '',
+          body: (raw.match(/^---\s*\r?\n[\s\S]*?\r?\n---\s*\r?\n?([\s\S]*)$/) || [
+            '',
+            raw,
+          ])[1],
+        },
       };
     })
     .filter(post => !post.draft);
 };
 
 /** Swap the page-specific tags in the built index.html */
-const renderRoute = (html: string, route: RouteMeta) => {
+const renderRoute = (
+  html: string,
+  route: RouteMeta,
+  posts: NoscriptPost[],
+) => {
   const url = `${SITE_URL}${route.path === '/' ? '/' : route.path}`;
   const title = escapeHtml(route.title);
   const description = escapeHtml(route.description);
@@ -97,6 +114,11 @@ const renderRoute = (html: string, route: RouteMeta) => {
     meta('name="twitter:description"', description),
     (h: string) =>
       h.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`),
+    // The page's own copy, readable without JavaScript
+    (h: string) =>
+      h.replace(/<noscript>[\s\S]*?<\/noscript>/, () =>
+        noscriptHtml(route.path, posts),
+      ),
   ].reduce((acc, step) => step(acc), html);
 };
 
@@ -136,16 +158,17 @@ const siteSetup = (): Plugin => ({
       ...readPosts(resolved.root),
     ];
     const template = fs.readFileSync(index, 'utf8');
+    const posts = routes.filter(r => r.post).map(r => r.post as NoscriptPost);
     routes.forEach(route => {
       if (route.path === '/') {
-        fs.writeFileSync(index, renderRoute(template, route));
+        fs.writeFileSync(index, renderRoute(template, route, posts));
         return;
       }
       const target = path.join(dir, route.path);
       fs.mkdirSync(target, { recursive: true });
       fs.writeFileSync(
         path.join(target, 'index.html'),
-        renderRoute(template, route),
+        renderRoute(template, route, posts),
       );
     });
 

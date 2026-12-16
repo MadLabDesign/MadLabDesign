@@ -15,6 +15,16 @@ export interface Freebie {
   /** Small label, e.g. "Figma", "Icons", "Template" */
   type: string;
   href: string;
+  /** Image shown by the Preview button. Leave out for no preview. */
+  preview?: string;
 }
 
-export const freebies: Freebie[] = [];
+export const freebies: Freebie[] = [
+  {
+    title: 'MadLab wallpaper',
+    description: 'A free MadLab wallpaper for your desktop or phone (JPG, 1000 × 750).',
+    type: 'Wallpaper',
+    href: '/downloads/madlab-wallpaper.jpg',
+    preview: '/downloads/madlab-wallpaper.jpg',
+  },
+];
