@@ -34,7 +34,7 @@ const Freebies: FunctionComponent<IFreebiesProps> = () => {
       <PageSeo path="/freebies" />
       <Inner>
         <SubTitle className="animated slideInLeft">free stuff</SubTitle>
-        <PageTitle className="animated slideInLeft">Freebies</PageTitle>
+        <PageTitle className="animated slideInLeft">Free Bananas</PageTitle>
         <Intro className="animated slideInUp">
           Free stuff for your next project. Grab a download and make it yours.
         </Intro>
