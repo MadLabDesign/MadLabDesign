@@ -5,6 +5,7 @@ import { theme } from 'theme';
 import { ThemeModeProvider } from 'theme/ThemeMode';
 import Header from 'components/header/Header';
 import Loader from 'components/loader/Loader';
+import Consent from 'components/consent/Consent';
 import Routes from './routes';
 
 /** How long the branded loader shows on first visit. */
@@ -31,6 +32,7 @@ const App = () => {
             <PageContainer>
               <Header />
               <Routes />
+              <Consent />
             </PageContainer>
           </Router>
         </Loader>

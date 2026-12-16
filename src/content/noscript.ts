@@ -56,7 +56,7 @@ export const markdownToHtml = (md: string) =>
     .join('\n');
 
 const nav = `<nav>
-<a href="/">Home</a> · <a href="/work">Work</a> · <a href="/about">About</a> · <a href="/blog">Blog</a> · <a href="/freebies">Freebies</a> · <a href="/contact">Contact</a>
+<a href="/">Home</a> · <a href="/work">Work</a> · <a href="/about">About</a> · <a href="/blog">Blog</a> · <a href="/freebies">Freebies</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a>
 </nav>`;
 
 const body = (path: string, posts: NoscriptPost[]): string => {
@@ -145,6 +145,10 @@ ${markdownToHtml(post.body)}`;
 <p>${esc(contact.intro)}</p>
 <p>${contact.options.map(esc).join(' · ')}</p>
 <p>${esc(contact.fallbackPrefix)} <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>`;
+  }
+  if (path === '/privacy') {
+    return `<h1>Privacy policy</h1>
+<p>This site collects contact-form details you send, and, only if you accept, Google Analytics data. Questions or POPIA requests: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>. Enable JavaScript to read the full policy.</p>`;
   }
   return '';
 };

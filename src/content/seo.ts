@@ -6,6 +6,7 @@
 export const SITE_URL = 'https://madlab.design';
 export const SITE_NAME = 'MadLab Design';
 export const OG_IMAGE = '/og-image.png';
+export const PRIVACY_UPDATED = '16 December 2026';
 
 export interface PageMeta {
   path: string;
@@ -51,6 +52,12 @@ export const pages: PageMeta[] = [
     title: 'Contact Blaine Lingard | MadLab Design',
     description:
       'Get in touch about a project, a role, or just to say hi. Based in Cape Town, working with teams worldwide.',
+  },
+  {
+    path: '/privacy',
+    title: 'Privacy Policy | MadLab Design',
+    description:
+      'What personal information this site collects, why, and your rights under POPIA.',
   },
   {
     path: '/menu',

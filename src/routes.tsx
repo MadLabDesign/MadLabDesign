@@ -11,6 +11,7 @@ const Freebies = lazy(() => import('pages/freebies/Freebies'));
 const Work = lazy(() => import('pages/work/Work'));
 const CaseStudy = lazy(() => import('pages/work/CaseStudy'));
 const Blog = lazy(() => import('pages/blog/Blog'));
+const Privacy = lazy(() => import('pages/privacy/Privacy'));
 const BlogPost = lazy(() => import('pages/blog/BlogPost'));
 
 const Routes = () => (
@@ -25,6 +26,7 @@ const Routes = () => (
       <Route path="/work/:slug" component={CaseStudy} />
       <Route exact path="/blog" component={Blog} />
       <Route path="/blog/:slug" component={BlogPost} />
+      <Route path="/privacy" component={Privacy} />
     </Switch>
   </Suspense>
 );
