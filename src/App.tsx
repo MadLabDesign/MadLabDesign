@@ -12,6 +12,7 @@ const LOADER_MS = 800;
 
 const PageContainer = styled.div`
   height: 100vh;
+  height: 100dvh;
 `;
 
 const App = () => {

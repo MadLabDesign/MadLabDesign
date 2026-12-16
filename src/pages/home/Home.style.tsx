@@ -16,20 +16,21 @@ export const HomePage = styled.div`
   background-size: cover;
   background-repeat: no-repeat;
   ${media.tabletDown} {
-    background-size: contain;
+    background-size: cover;
     flex-direction: column;
     justify-content: center;
   }
   ${media.mobile} {
-    padding-top: 6rem; /* clear the fixed header */
-    padding-bottom: 2rem;
-    /* Grow with the content so the page scrolls. A fixed height with wrapping
-       would push extra content into a hidden second column. */
+    padding-top: 5rem; /* clear the fixed header */
+    padding-bottom: 1rem;
+    /* Lock to exactly one screen (dvh ignores the collapsing browser bar) so
+       the page never scrolls. Spacing below is tuned to fit small phones. */
     flex-wrap: nowrap;
-    height: auto;
-    min-height: 100vh;
-    min-height: 100dvh;
-    justify-content: center;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    justify-content: space-evenly;
   }
 
   &.page-enter {
@@ -42,7 +43,8 @@ export const HomePage = styled.div`
   h3 {
     ${media.mobile} {
       padding: 0 1rem;
-      line-height: 3;
+      line-height: 2;
+      margin-bottom: 0.5rem;
       letter-spacing: 0.2rem;
     }
   }
@@ -60,6 +62,9 @@ export const HomePage = styled.div`
     line-height: 1.4;
     text-transform: uppercase;
     margin: 1rem 0 6rem;
+    ${media.mobile} {
+      margin: 0;
+    }
     z-index: 1;
     text-align: center;
     color: ${colors.white};
@@ -69,7 +74,7 @@ export const HomePage = styled.div`
       color: ${colors.primary};
     }
     ${media.mobile} {
-      font-size: 1.35rem;
+      font-size: clamp(1.1rem, 5.5vw, 1.5rem);
       letter-spacing: 0.1rem;
       padding: 0 1rem;
       overflow-wrap: break-word;
@@ -129,7 +134,7 @@ export const HomeRightContainer = styled.div`
     padding: 0.8rem;
   }
   ${media.mobile} {
-    padding: 0.8rem 1.25rem 2.5rem;
+    padding: 0 1.25rem;
   }
   .title-blurb {
     font-family: ${fonts.body};
@@ -147,6 +152,11 @@ export const HomeRightContainer = styled.div`
       font-size: 0.8rem;
       float: none;
     }
+    ${media.mobile} {
+      line-height: 1.7 !important;
+      font-size: clamp(0.72rem, 3.3vw, 0.85rem);
+      margin-bottom: 0.6rem;
+    }
   }
   .desc {
     display: block;
@@ -163,6 +173,10 @@ export const HomeRightContainer = styled.div`
       float: none;
       color: ${colors.white};
       text-shadow: 0 0 6px ${colors.black}, 0 0 12px ${colors.black};
+    }
+    ${media.mobile} {
+      line-height: 1.6 !important;
+      font-size: clamp(0.72rem, 3.3vw, 0.85rem);
     }
   }
 `;

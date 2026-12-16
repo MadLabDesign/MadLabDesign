@@ -36,8 +36,22 @@
 
 /* On phones the mascot sits behind the copy, so soften it for legibility */
 @media screen and (max-width: 767px) {
+  .animatedConatiner {
+    /* dvh tracks the visible area as the mobile browser bar collapses */
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+  }
   .animatedConatiner > svg {
-    opacity: 0.55;
+    opacity: 0.5;
+    max-width: none;
+    /* Keep the 407:322 artwork whole and centred: as wide as the screen
+       allows without exceeding the height. No tilt effect on touch. */
+    width: min(170vw, 120dvh);
+    height: auto;
+    transform: translate(-50%, -50%) !important;
   }
 }
 
