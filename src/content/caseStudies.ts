@@ -1,6 +1,6 @@
 // Case studies drafted from Blaine_Lingard_CV_2026-v3.pdf.
-// Facts and numbers come straight from the CV. Only add detail you can stand
-// behind, and never leave [placeholder] notes in these strings: they show on
+// Facts and numbers come from the CV and from Blaine's own account of the
+// work. Only add detail you can stand behind, and never leave [placeholder] notes in these strings: they show on
 // the live page.
 // Add a `cover` image (import it at the top) to replace the gradient.
 
@@ -13,6 +13,8 @@ export interface CaseStudyData {
   slug: string;
   title: string;
   client: string;
+  /** Label for the client field. Defaults to "Client"; use "Company" for employers. */
+  clientLabel?: string;
   year: string;
   role: string;
   tags: string[];
@@ -34,6 +36,7 @@ export const caseStudies: CaseStudyData[] = [
     slug: 'onedayonly-frontend-architecture',
     title: 'Rebuilding the front end of a 2M-visitor daily-deals site',
     client: 'OneDayOnly',
+    clientLabel: 'Company',
     year: '2022 – Present',
     role: 'Senior Software Engineer, leading frontend technical decisions',
     tags: ['E-commerce', 'Architecture', 'Performance'],
@@ -71,7 +74,7 @@ export const caseStudies: CaseStudyData[] = [
       },
     ],
     results:
-      'Pages load in roughly a third of the time they used to, on a platform that serves around 2 million visitors a month, with a clear delivery process behind it.',
+      'Pages now load in well under half the time they used to, on a platform that serves around 2 million visitors a month, with a clear delivery process behind it.',
     metrics: [
       { value: '4s → 1.5s', label: 'Page load time' },
       { value: '~2M', label: 'Monthly visitors' },
@@ -79,15 +82,65 @@ export const caseStudies: CaseStudyData[] = [
     ],
   },
   {
+    slug: 'onedayonly-buyers-portal',
+    title: 'A buyers portal that takes a deal from product upload to live sale',
+    client: 'OneDayOnly',
+    clientLabel: 'Company',
+    year: '2022 – Present',
+    role:
+      'Senior Software Engineer, front-end development and technical decisions',
+    tags: ['E-commerce', 'Internal tools', 'GraphQL'],
+    tools: [
+      'React',
+      'TypeScript',
+      'Redux',
+      'GraphQL',
+      'GraphQL Playground',
+      'styled-components',
+    ],
+    summary:
+      'An internal portal where staff and buyers upload products, work out costs and prices, and set up the deals that shoppers see on the website.',
+    cover: '/work/buyers-portal.svg',
+    gradient: ['#3d444b', '#ec008c'],
+    problem:
+      'A daily-deals business lives on the quality and speed of its deals. Behind every deal sit buyers and staff who need to load products, understand costs, settle on prices and get the deal live on time. That work needs one dependable tool that is quick to use, hard to get wrong, and joined to the public website, so what buyers set up is exactly what shoppers see.',
+    process: [
+      {
+        title: 'Listen first',
+        text:
+          'Buyers and staff know the work best, so I work closely with them. Plenty of meetings and plenty of listening keep the portal shaped around how people actually work, and turn their needs into clear, buildable decisions.',
+      },
+      {
+        title: 'Agree the data',
+        text:
+          'The portal is built on GraphQL. I use GraphQL Playground to explore and test queries and mutations, so the front end and the data behind it are checked before features are built on top of them.',
+      },
+      {
+        title: 'Build for the job',
+        text:
+          'I built the interface in React and TypeScript, with Redux managing state across long, multi-step workflows such as uploading products, calculating costs and prices, and creating deals. styled-components keeps the interface consistent, and TypeScript catches mistakes before a buyer ever sees them.',
+      },
+      {
+        title: 'Connect to the website',
+        text:
+          'The portal is integrated with the front-end website, so the products and deals that buyers set up flow through to what shoppers see and buy. Building both sides on the same stack made that connection simple to reason about and to maintain.',
+      },
+    ],
+    results:
+      'Buyers and staff have one place to take a deal from product upload to live sale, with costs and prices worked out in the same tool. The portal is joined to the website, and I keep building on it as the business grows.',
+    metrics: [],
+  },
+  {
     slug: 'approveme-contract-esigning',
     title: 'An online contract builder and e-signing app',
     client: 'ApproveMe',
+    clientLabel: 'Company',
     year: '2019 – 2022',
     role: 'Senior Frontend Developer / UX Engineer (remote)',
     tags: ['SaaS', 'Product', 'UX engineering'],
     tools: ['React', 'TypeScript', 'AWS', 'Stripe', 'PHP', 'WordPress'],
     summary:
-      'A contract builder and e-signing app, plus a retention idea that cut cancellations by 13%.',
+      'A contract builder and e-signing app, plus a retention approach that came with a 13% drop in cancellations.',
     cover: '/work/esigning.svg',
     gradient: ['#484B5D', '#0b0b12'],
     problem:
@@ -112,7 +165,7 @@ export const caseStudies: CaseStudyData[] = [
     results:
       'A working product with payments and notifications built in, a faster and more consistent set of sites, and fewer customers cancelling.',
     metrics: [
-      { value: '13%', label: 'Fewer cancellations' },
+      { value: '13%', label: 'Drop in cancellations' },
       { value: '1', label: 'Shared theme replacing several sites' },
     ],
   },
@@ -123,7 +176,7 @@ export const caseStudies: CaseStudyData[] = [
     year: '2017 – 2018',
     role: 'Frontend Developer / UX Engineer (freelance)',
     tags: ['Mobile', 'UX/UI', 'Fintech'],
-    tools: ['InVision', 'Style library', 'Brand guide'],
+    tools: ['InVision', 'Prototyping', 'Design systems'],
     summary:
       'Clearer app flows, a brand guide, a style library and prototypes that were used in CEO and investor presentations.',
     cover: '/work/mobile-ux.svg',
@@ -149,14 +202,13 @@ export const caseStudies: CaseStudyData[] = [
     ],
     results:
       'A clearer app interface, a shared set of styles, and prototypes good enough to put in front of the CEO and investors.',
-    metrics: [
-      { value: 'CEO + investors', label: 'Audience for my prototypes' },
-    ],
+    metrics: [],
   },
   {
     slug: 'ripple-lottery-platforms',
     title: 'Lottery websites, brand and a custom CMS',
     client: 'Ripple Digital Solutions',
+    clientLabel: 'Company',
     year: '2011 – 2017',
     role: 'UI Frontend Developer / Project Manager',
     tags: ['Web design', 'Branding', 'CMS'],
