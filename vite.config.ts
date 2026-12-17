@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import fs from 'fs';
 import path from 'path';
+import zlib from 'zlib';
 import { pages, SITE_URL, withSiteName } from './src/content/seo';
 import { caseStudies } from './src/content/caseStudies';
 import { noscriptHtml, NoscriptPost } from './src/content/noscript';
@@ -13,8 +14,8 @@ import { noscriptHtml, NoscriptPost } from './src/content/noscript';
 const CSP = [
   "default-src 'self'",
   "script-src 'self' https://www.googletagmanager.com",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com data:",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
   "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
   "connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
   "object-src 'none'",
@@ -185,6 +186,56 @@ const siteSetup = (): Plugin => ({
       path.join(dir, 'sitemap.xml'),
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
     );
+
+    // The host does not compress files on the fly, so write .gz and .br copies
+    // next to the big text files. public/.htaccess serves them to browsers that
+    // accept them. Only files that actually get smaller are kept.
+    const compressible = /\.(js|css|svg)$/;
+    const walk = (folder: string): string[] =>
+      fs.existsSync(folder)
+        ? fs.readdirSync(folder, { withFileTypes: true }).flatMap(entry => {
+            const full = path.join(folder, entry.name);
+            return entry.isDirectory() ? walk(full) : [full];
+          })
+        : [];
+    ['assets', 'work'].forEach(sub =>
+      walk(path.join(dir, sub))
+        .filter(file => compressible.test(file))
+        .forEach(file => {
+          const source = fs.readFileSync(file);
+          const gz = zlib.gzipSync(source, { level: 9 });
+          const br = zlib.brotliCompressSync(source, {
+            params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 },
+          });
+          if (gz.length < source.length) fs.writeFileSync(`${file}.gz`, gz);
+          if (br.length < source.length) fs.writeFileSync(`${file}.br`, br);
+        }),
+    );
+  },
+});
+
+// Starts the fonts the first screen needs while the CSS is still downloading,
+// so the headline does not wait for them. File names carry a hash, so they are
+// read from the finished bundle.
+const fontPreload = (): Plugin => ({
+  name: 'madlab-font-preload',
+  transformIndexHtml: {
+    order: 'post',
+    handler(html, ctx) {
+      if (ctx.server || !ctx.bundle) return html;
+      const links = Object.keys(ctx.bundle)
+        .filter(file =>
+          /assets\/(oxanium-latin|metropolis-(regular|light|medium)-webfont)-[\w-]+\.woff2$/.test(
+            file,
+          ),
+        )
+        .map(
+          file =>
+            `<link rel="preload" as="font" type="font/woff2" href="/${file}" crossorigin />`,
+        )
+        .join('\n  ');
+      return html.replace('</head>', `  ${links}\n</head>`);
+    },
   },
 });
 
@@ -204,6 +255,7 @@ export default defineConfig(({ command }) => ({
     }),
     tsconfigPaths(),
     siteSetup(),
+    fontPreload(),
   ],
   define: { __BUILD_VERSION__: JSON.stringify(BUILD_VERSION) },
   server: { port: 3000, open: false },
