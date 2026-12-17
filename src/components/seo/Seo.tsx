@@ -1,5 +1,5 @@
 import { FunctionComponent, useEffect } from 'react';
-import { SITE_URL, SITE_NAME, OG_IMAGE } from 'content/seo';
+import { SITE_URL, SITE_NAME, OG_IMAGE, pageUrl } from 'content/seo';
 
 interface Props {
   title: string;
@@ -42,7 +42,7 @@ const Seo: FunctionComponent<Props> = ({
   noindex,
   jsonLd,
 }) => {
-  const url = `${SITE_URL}${path === '/' ? '/' : path.replace(/\/$/, '')}`;
+  const url = pageUrl(path);
   const json = jsonLd ? JSON.stringify(jsonLd) : '';
 
   useEffect(() => {

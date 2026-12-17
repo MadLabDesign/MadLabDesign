@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useEffect, useState } from 'react';
 import Seo from 'components/seo/Seo';
-import { SITE_URL, withSiteName } from 'content/seo';
+import { withSiteName, pageUrl } from 'content/seo';
 import { Link, Redirect, RouteComponentProps } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -50,7 +50,7 @@ const BlogPost: FunctionComponent<RouteComponentProps<{ slug: string }>> = ({
 
   if (posts && !post) return <Redirect to="/blog" />;
 
-  const url = post ? `${SITE_URL}/blog/${post.slug}` : '';
+  const url = post ? pageUrl(`/blog/${post.slug}`) : '';
   const shareLinks = post
     ? [
         {
@@ -106,7 +106,7 @@ const BlogPost: FunctionComponent<RouteComponentProps<{ slug: string }>> = ({
             description: post.summary,
             datePublished: post.date,
             author: { '@type': 'Person', name: 'Blaine Lingard' },
-            mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+            mainEntityOfPage: pageUrl(`/blog/${post.slug}`),
           }}
         />
       )}

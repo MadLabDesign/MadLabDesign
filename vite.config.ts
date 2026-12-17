@@ -4,7 +4,7 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
-import { pages, SITE_URL, withSiteName } from './src/content/seo';
+import { pages, withSiteName, pageUrl } from './src/content/seo';
 import { caseStudies } from './src/content/caseStudies';
 import { noscriptHtml, NoscriptPost } from './src/content/noscript';
 
@@ -94,7 +94,7 @@ const renderRoute = (
   route: RouteMeta,
   posts: NoscriptPost[],
 ) => {
-  const url = `${SITE_URL}${route.path === '/' ? '/' : route.path}`;
+  const url = pageUrl(route.path);
   const title = escapeHtml(route.title);
   const description = escapeHtml(route.description);
   const meta = (key: string, value: string) => (source: string) =>
@@ -177,7 +177,7 @@ const siteSetup = (): Plugin => ({
     const urls = routes
       .filter(route => !route.noindex)
       .map(route => {
-        const loc = `${SITE_URL}${route.path === '/' ? '/' : route.path}`;
+        const loc = pageUrl(route.path);
         return `  <url><loc>${loc}</loc><lastmod>${route.lastmod ||
           today}</lastmod></url>`;
       })
