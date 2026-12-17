@@ -59,7 +59,14 @@ const About: FC<IAboutProps> = props => {
               <p>{about.paragraphs[2]}</p>
             </div>
             <div className="column is-one-third">
-              <ProfileImage />
+              <ProfileImage
+                role="img"
+                aria-label="A 3D cartoon ape in sunglasses and a bow tie, slowly turning from side to side"
+              >
+                <span className="turn-left" />
+                <span className="turn-front" />
+                <span className="turn-right" />
+              </ProfileImage>
             </div>
           </div>
           <div className="columns is-variable about-cols">
