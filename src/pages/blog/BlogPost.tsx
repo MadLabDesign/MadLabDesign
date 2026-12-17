@@ -5,6 +5,7 @@ import { Link, Redirect, RouteComponentProps } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Buttons } from '../../components/buttons/Button';
+import Listen from 'components/listen/Listen';
 import { WorkPage, Inner, BackLink, CtaBar } from '../work/Work.style';
 import { loadPosts, formatDate, Post } from 'lib/posts';
 import {
@@ -123,6 +124,7 @@ const BlogPost: FunctionComponent<RouteComponentProps<{ slug: string }>> = ({
               {post.title}
               {post.draft && <DraftBadge>DRAFT</DraftBadge>}
             </ArticleTitle>
+            <Listen title={post.title} markdown={post.body} />
             <Prose>
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {post.body}
