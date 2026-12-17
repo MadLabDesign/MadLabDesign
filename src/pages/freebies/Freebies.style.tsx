@@ -58,6 +58,8 @@ const actionStyles = css`
   &:focus {
     background-color: ${colors.primarySolid};
     color: ${colors.onPrimary};
+  }
+  &:focus:not(:focus-visible) {
     outline: none;
   }
 `;

@@ -19,6 +19,10 @@ export const InputField = styled(Input)`
   display: flex;
   box-sizing: border-box;
   outline: 0;
+  &:focus-visible {
+    outline: 2px solid ${colors.primaryText};
+    outline-offset: 2px;
+  }
   textarea {
     height: 150px;
     line-height: 150%;
@@ -40,6 +44,10 @@ export const InputTextField = styled.textarea`
   align-items: flex-start;
   box-sizing: border-box;
   outline: 0;
+  &:focus-visible {
+    outline: 2px solid ${colors.primaryText};
+    outline-offset: 2px;
+  }
   height: 150px;
   line-height: 150%;
   resize: vertical;

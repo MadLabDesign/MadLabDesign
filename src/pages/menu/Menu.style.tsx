@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import * as Slider from '../../components/slider/Slider';
 
 import { colors, fonts, media } from 'theme';
-export const MenuContainer = styled.div`
+export const MenuContainer = styled.main.attrs({ id: 'main' })`
   position: relative;
   height: 100vh;
   height: 100dvh; /* mobile browsers: ignore the collapsing address bar */
@@ -39,6 +39,9 @@ export const MenuContainer = styled.div`
     animation: ${Slider.slideOutLeft} 1s forwards;
   }
 
+  nav {
+    flex: 0 0 auto; /* never narrower than the widest link */
+  }
   ul {
     margin-top: 15px;
     margin-left: 10%;
@@ -48,6 +51,7 @@ export const MenuContainer = styled.div`
     }
   }
   ul li {
+    white-space: nowrap; /* keep each link on the same line as its number */
     animation-delay: 0.3s;
     counter-increment: li;
     &:before {

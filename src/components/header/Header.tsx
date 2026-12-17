@@ -39,7 +39,7 @@ const Header: React.FunctionComponent = () => {
           <HireButton to="/contact">Hire me</HireButton>
         </HeaderNav>
       )}
-      <Brand to="/" />
+      <Brand to="/" aria-label="MadLab Design, home" />
     </HeaderContainer>
   );
 };

@@ -18,7 +18,7 @@ export const SubTitle = styled.h3`
     display: block;
     background-color: ${colors.primaryTint};
     width: 40px;
-    height: 1px;
+    height: 2px;
     position: absolute;
     left: 0;
     top: 50%;

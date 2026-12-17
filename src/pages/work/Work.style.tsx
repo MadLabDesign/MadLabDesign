@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 
 import { colors, fonts, media } from 'theme';
-export const WorkPage = styled.main`
+export const WorkPage = styled.main.attrs({ id: 'main' })`
   background-color: ${colors.black};
   color: ${colors.white};
   min-height: 100vh;

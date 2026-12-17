@@ -3,7 +3,7 @@ import img from '../../assets/images/logo.svg';
 import imgDay from '../../assets/images/logo-day.svg';
 import { Link } from 'react-router-dom';
 import { colors, fonts, media } from 'theme';
-export const HeaderContainer = styled.div`
+export const HeaderContainer = styled.header`
   padding: 0.8rem;
   position: fixed;
   width: 100vw;

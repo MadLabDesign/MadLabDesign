@@ -13,8 +13,10 @@ export const Buttons = styled(Button)`
   font-size: 16px;
   transition: all 200ms ease-in-out;
   &:focus {
-    outline: none;
     background-color: ${colors.buttonFocus};
+  }
+  &:focus:not(:focus-visible) {
+    outline: none;
   }
   &:hover {
     background-color: ${colors.buttonHover};
