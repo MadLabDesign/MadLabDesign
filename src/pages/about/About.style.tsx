@@ -36,7 +36,12 @@ export const AboutRight = styled.section`
 
   flex-direction: row;
   /* Space between the two text columns */
+  .about-body {
+    width: 100%;
+    display: flow-root; /* contains the floated picture */
+  }
   .columns.is-variable.about-cols {
+    clear: both;
     --columnGap: 0.25rem;
     ${media.tabletUp} {
       --columnGap: 2rem;
@@ -59,7 +64,7 @@ export const AboutRight = styled.section`
     }
     &.drop-cap::first-letter {
       font-family: ${fonts.displayRegular};
-      color: ${colors.primary};
+      color: ${colors.primaryText};
       font-size: 70px;
       line-height: 1;
     }
@@ -170,7 +175,7 @@ export const ScrollDown = styled.button`
     }
     &:hover,
     &:focus-visible {
-      color: ${colors.primary};
+      color: ${colors.primaryText};
     }
     &:focus-visible {
       outline: 2px solid ${colors.primary};
@@ -209,14 +214,17 @@ const bob = keyframes`
 
 export const ProfileImage = styled.div`
   position: relative;
-  width: 100%;
+  float: right; /* the text wraps around it */
+  width: 280px;
+  margin: 0.25rem 0 1rem 2.5rem;
   aspect-ratio: 448 / 756; /* one third of the 1344 x 756 source */
   /* The picture has a transparent backdrop; only the cropped waist needs a fade */
   -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
   mask-image: linear-gradient(to bottom, #000 82%, transparent);
   animation: ${bob} 5s ease-in-out infinite;
   ${media.mobile} {
-    max-width: 240px; /* columns stack on phones, so keep it from filling the screen */
+    float: none; /* no room to wrap on a phone: centre it between paragraphs */
+    width: 240px;
     margin: 1rem auto;
   }
   span {
@@ -258,9 +266,9 @@ export const ProfileImage = styled.div`
 
 export const HowIWork = styled.div`
   width: 100%;
-  margin-top: 2.5rem;
+  margin: 1.5rem 0 2.5rem;
   h2 {
-    font-family: ${fonts.body};
+    font-family: ${fonts.title};
     font-size: 1.6rem;
     text-transform: uppercase;
     letter-spacing: 0.2rem;
@@ -297,7 +305,7 @@ export const HowIWork = styled.div`
       text-align: center;
       line-height: 1.7rem;
       font-size: 0.85rem;
-      color: ${colors.primary};
+      color: ${colors.primaryText};
     }
     strong {
       font-size: 1.05em;

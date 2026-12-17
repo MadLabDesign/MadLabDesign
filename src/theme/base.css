@@ -58,8 +58,9 @@ h3,
 h4,
 h5,
 h6 {
+  font-family: 'oxanium', 'metropolis-bold', sans-serif;
   font-size: 100%;
-  font-weight: normal;
+  font-weight: 600;
 }
 img,
 svg,
@@ -132,7 +133,7 @@ a {
 
 }
 a:hover {
-  color: #ec008c;
+  color: var(--c-primary-text);
 }
 
 /* ===================================================================

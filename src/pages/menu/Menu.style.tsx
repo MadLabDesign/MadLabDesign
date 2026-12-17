@@ -54,8 +54,8 @@ export const MenuContainer = styled.div`
       position: relative;
       top: -2rem;
       left: -10px;
-      font-family: Gilroy, Helvetica, Arial, sans-serif;
-      font-weight: 700;
+      font-family: ${fonts.title};
+      font-weight: 600;
       font-style: normal;
       content: '0' counter(li);
       transition: color 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
@@ -71,8 +71,8 @@ export const MenuContainer = styled.div`
     padding-top: 13px;
     position: relative;
     padding-bottom: 13px;
-    font-family: ${fonts.menu};
-    font-weight: 100;
+    font-family: ${fonts.title};
+    font-weight: 500;
     font-style: normal;
     display: inline-block;
     transition: color 0.6s cubic-bezier(0.165, 0.84, 0.44, 0.4);
@@ -119,7 +119,7 @@ export const MenuContainer = styled.div`
       transform: scale(1);
     }
     &:hover {
-      color: ${colors.primary};
+      color: ${colors.primaryText};
     }
   }
 `;

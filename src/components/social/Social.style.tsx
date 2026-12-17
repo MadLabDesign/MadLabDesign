@@ -25,7 +25,7 @@ export const SocialList = styled.div`
     -webkit-transition: all 0.5s ease-in-out;
     transition: all 0.5s ease-in-out;
     &:hover {
-      color: ${colors.primary};
+      color: ${colors.primaryText};
     }
   }
 
@@ -68,7 +68,7 @@ export const SocialList = styled.div`
 
   .home-social a > span {
     font-size: 0.8rem;
-    color: ${colors.primary};
+    color: ${colors.primaryText};
     right: 3rem;
     line-height: 1.5;
     opacity: 0;
@@ -103,7 +103,7 @@ export const SocialList = styled.div`
     display: block;
     width: 1px;
     height: 250px;
-    background-color: ${colors.primary};
+    background-color: ${colors.primarySolid};
     position: fixed;
     right: 60px;
     bottom: 0;

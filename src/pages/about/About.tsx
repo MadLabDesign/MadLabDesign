@@ -53,25 +53,35 @@ const About: FC<IAboutProps> = props => {
             </div>
           </div>
 
-          <div className="columns ">
-            <div className="column">
-              <p>{about.paragraphs[1]}</p>
-              <p>{about.paragraphs[2]}</p>
-            </div>
-            <div className="column is-one-third">
-              <ProfileImage
-                role="img"
-                aria-label="A 3D cartoon ape in sunglasses and a bow tie, slowly turning from side to side"
-              >
-                <span className="turn-left" />
-                <span className="turn-front" />
-                <span className="turn-right" />
-              </ProfileImage>
-            </div>
+          {/* One block so the ape can float right and the text wraps around it */}
+          <div className="about-body">
+            <ProfileImage
+              role="img"
+              aria-label="A 3D cartoon ape in sunglasses and a bow tie, slowly turning from side to side"
+            >
+              <span className="turn-left" />
+              <span className="turn-front" />
+              <span className="turn-right" />
+            </ProfileImage>
+            <p>{about.paragraphs[1]}</p>
+            <p>{about.paragraphs[2]}</p>
+            <p>{about.paragraphs[3]}</p>
+
+            <HowIWork>
+              <h2>{howIWork.heading}</h2>
+              <p className="how-intro">{howIWork.intro}</p>
+              <ol>
+                {howIWork.steps.map(step => (
+                  <li key={step.title}>
+                    <strong>{step.title}</strong> {step.text}
+                  </li>
+                ))}
+              </ol>
+            </HowIWork>
           </div>
+
           <div className="columns is-variable about-cols">
             <div className="column">
-              <p>{about.paragraphs[3]}</p>
               <p>
                 <strong>{about.toolboxLabel}</strong> {about.toolbox}
               </p>
@@ -90,18 +100,6 @@ const About: FC<IAboutProps> = props => {
               </a>
             </div>
           </div>
-
-          <HowIWork>
-            <h2>{howIWork.heading}</h2>
-            <p className="how-intro">{howIWork.intro}</p>
-            <ol>
-              {howIWork.steps.map(step => (
-                <li key={step.title}>
-                  <strong>{step.title}</strong> {step.text}
-                </li>
-              ))}
-            </ol>
-          </HowIWork>
 
           <br />
           <br />

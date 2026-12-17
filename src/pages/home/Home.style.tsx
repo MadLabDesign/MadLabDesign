@@ -58,9 +58,9 @@ export const HomePage = styled.div`
 
   .content__title {
     top: 10%;
-    font-family: ${fonts.body};
+    font-family: ${fonts.title};
     font-size: 1.8rem;
-    font-weight: normal;
+    font-weight: 600;
     mix-blend-mode: var(--blend-title);
     line-height: 1.4;
     text-transform: uppercase;
@@ -74,7 +74,7 @@ export const HomePage = styled.div`
     position: relative;
     letter-spacing: 0.2rem;
     span {
-      color: ${colors.primary};
+      color: ${colors.primaryText};
     }
     ${media.mobile} {
       font-size: clamp(1.1rem, 5.5vw, 1.5rem);
@@ -164,7 +164,7 @@ export const HomeStats = styled.ul`
     font-weight: normal;
     font-size: 1.4rem;
     line-height: 1.1;
-    color: \${colors.primary};
+    color: \${colors.primaryText};
     white-space: nowrap;
     ${media.mobile} {
       font-size: 1.05rem;
@@ -248,7 +248,7 @@ export const HomeRightContainer = styled.div`
       }
       &:hover,
       &:focus-visible {
-        color: ${colors.primary};
+        color: ${colors.primaryText};
       }
     }
   }

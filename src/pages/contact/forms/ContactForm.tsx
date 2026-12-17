@@ -179,11 +179,11 @@ const Fallback = styled.p`
   text-align: center;
   margin-top: 1rem;
   a {
-    color: ${colors.primary};
+    color: ${colors.primaryText};
   }
 `;
 
-const Title = styled.h2`
+const Title = styled.h1`
   width: 100%;
   height: 100px;
   display: flex;
@@ -192,7 +192,7 @@ const Title = styled.h2`
   text-transform: uppercase;
   font-size: 40px;
   color: ${colors.white};
-  font-family: ${fonts.bodyBold};
+  font-family: ${fonts.title};
 `;
 
 const Feedback = styled.p<{ isError: boolean }>`

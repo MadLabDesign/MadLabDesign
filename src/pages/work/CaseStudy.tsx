@@ -1,6 +1,6 @@
 import React, { FunctionComponent } from 'react';
 import Seo from 'components/seo/Seo';
-import { SITE_NAME } from 'content/seo';
+import { withSiteName } from 'content/seo';
 import { Link, Redirect, RouteComponentProps } from 'react-router-dom';
 import { Buttons } from '../../components/buttons/Button';
 import { caseStudies, findCaseStudy } from 'content/caseStudies';
@@ -33,7 +33,7 @@ const CaseStudy: FunctionComponent<RouteComponentProps<{ slug: string }>> = ({
   return (
     <WorkPage>
       <Seo
-        title={`${study.title} | ${SITE_NAME}`}
+        title={withSiteName(study.title)}
         description={study.summary}
         path={`/work/${study.slug}`}
         type="article"
