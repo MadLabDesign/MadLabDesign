@@ -49,6 +49,7 @@ export const caseStudies: CaseStudyData[] = [
     ],
     summary:
       'A new front-end architecture and framework that cut page load time from about 4 seconds to about 1.5.',
+    cover: '/work/architecture.svg',
     gradient: ['#ec008c', '#1a0014'],
     problem:
       'OneDayOnly is a daily-deals platform with around 2 million monthly visitors, where shoppers decide quickly and slow pages cost sales. The site needed a faster, more maintainable front end that the team could keep building on.',
@@ -87,6 +88,7 @@ export const caseStudies: CaseStudyData[] = [
     tools: ['React', 'TypeScript', 'AWS', 'Stripe', 'PHP', 'WordPress'],
     summary:
       'A contract builder and e-signing app, plus a retention idea that cut cancellations by 13%.',
+    cover: '/work/esigning.svg',
     gradient: ['#484B5D', '#0b0b12'],
     problem:
       'ApproveMe needed a product that let people build contracts and sign them online, and a customer-facing web presence that felt like one brand. Its marketing sites were spread across several separate WordPress installs.',
@@ -124,6 +126,7 @@ export const caseStudies: CaseStudyData[] = [
     tools: ['InVision', 'Style library', 'Brand guide'],
     summary:
       'Clearer app flows, a brand guide, a style library and prototypes that were used in CEO and investor presentations.',
+    cover: '/work/mobile-ux.svg',
     gradient: ['#3d444b', '#ec008c'],
     problem:
       'SnapScan is a mobile payments app, where the interface has to feel quick, clear and trustworthy. The app needed its flows improved and a consistent visual system.',
@@ -160,7 +163,7 @@ export const caseStudies: CaseStudyData[] = [
     tools: ['HTML', 'CSS', 'JavaScript', 'Custom CMS'],
     summary:
       'Designed and helped build three lottery sites, and created the company’s own brand, website and CMS.',
-    cover: '/work/lottostar.png',
+    cover: '/work/lottery.svg',
     gradient: ['#ec008c', '#3d444b'],
     problem:
       'Ripple Digital needed distinctive, easy-to-use websites for its lottery clients, and a strong identity of its own.',

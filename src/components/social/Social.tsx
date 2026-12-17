@@ -24,7 +24,7 @@ export default class Social extends React.Component<ISocialProps, any> {
           </li>
           <li>
             <a
-              href="https://www.linkedin.com/in/blaine-lingard-55247436/"
+              href="https://www.linkedin.com/in/blaine-l-55247436"
               target="_blank"
               rel="noopener noreferrer"
               title="linkedin"

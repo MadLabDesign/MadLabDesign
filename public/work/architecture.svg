@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Layered front-end architecture and a before and after page speed comparison">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a0020"/>
+      <stop offset="0.55" stop-color="#0b0008"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.32" cy="0.45" r="0.55">
+      <stop offset="0" stop-color="#ec008c" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ec008c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff3db0"/>
+      <stop offset="1" stop-color="#b8006e"/>
+    </linearGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1c26"/>
+      <stop offset="1" stop-color="#0d0d14"/>
+    </linearGradient>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="30" stdDeviation="30" flood-color="#000" flood-opacity="0.7"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <g transform="translate(-50 0)">
+  <!-- stacked layers: the architecture -->
+  <g fill="none" stroke="#ec008c" stroke-width="2">
+    <rect x="390" y="120" width="660" height="470" rx="26" stroke-opacity="0.18" transform="translate(70 -40)"/>
+    <rect x="390" y="120" width="660" height="470" rx="26" stroke-opacity="0.3" transform="translate(35 -20)"/>
+  </g>
+
+  <!-- browser window -->
+  <g filter="url(#shadow)">
+    <rect x="360" y="170" width="680" height="500" rx="26" fill="url(#win)" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+  </g>
+  <path d="M360 232h680" stroke="#ffffff" stroke-opacity="0.1" stroke-width="2"/>
+  <circle cx="400" cy="201" r="7" fill="#ec008c"/>
+  <circle cx="426" cy="201" r="7" fill="#ffffff" fill-opacity="0.25"/>
+  <circle cx="452" cy="201" r="7" fill="#ffffff" fill-opacity="0.25"/>
+  <rect x="500" y="188" width="360" height="26" rx="13" fill="#ffffff" fill-opacity="0.07"/>
+
+  <!-- page wireframe -->
+  <rect x="396" y="256" width="170" height="16" rx="8" fill="#ffffff" fill-opacity="0.55"/>
+  <rect x="780" y="256" width="40" height="16" rx="8" fill="#ffffff" fill-opacity="0.18"/>
+  <rect x="836" y="256" width="40" height="16" rx="8" fill="#ffffff" fill-opacity="0.18"/>
+  <rect x="892" y="256" width="112" height="16" rx="8" fill="url(#pink)"/>
+  <rect x="396" y="300" width="608" height="168" rx="16" fill="url(#pink)"/>
+  <rect x="428" y="338" width="260" height="20" rx="10" fill="#fff" fill-opacity="0.92"/>
+  <rect x="428" y="374" width="190" height="12" rx="6" fill="#fff" fill-opacity="0.55"/>
+  <rect x="428" y="414" width="112" height="30" rx="15" fill="#0b0008"/>
+  <circle cx="900" cy="384" r="62" fill="#fff" fill-opacity="0.14"/>
+  <circle cx="900" cy="384" r="34" fill="#fff" fill-opacity="0.22"/>
+  <g fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5">
+    <rect x="396" y="496" width="190" height="148" rx="14"/>
+    <rect x="605" y="496" width="190" height="148" rx="14"/>
+    <rect x="814" y="496" width="190" height="148" rx="14"/>
+  </g>
+  <g fill="#ffffff" fill-opacity="0.16">
+    <rect x="412" y="512" width="158" height="70" rx="8"/>
+    <rect x="621" y="512" width="158" height="70" rx="8"/>
+    <rect x="830" y="512" width="158" height="70" rx="8"/>
+  </g>
+  <g fill="#ffffff" fill-opacity="0.5">
+    <rect x="412" y="598" width="100" height="10" rx="5"/>
+    <rect x="621" y="598" width="100" height="10" rx="5"/>
+    <rect x="830" y="598" width="100" height="10" rx="5"/>
+  </g>
+  <g fill="#ec008c">
+    <rect x="412" y="618" width="54" height="10" rx="5"/>
+    <rect x="621" y="618" width="54" height="10" rx="5"/>
+    <rect x="830" y="618" width="54" height="10" rx="5"/>
+  </g>
+
+  <!-- before / after panel -->
+  <g filter="url(#shadow)">
+    <rect x="1090" y="250" width="330" height="330" rx="26" fill="#0d0d14" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+  </g>
+  <text x="1124" y="304" font-family="Helvetica, Arial, sans-serif" font-size="18" letter-spacing="4" fill="#ffffff" fill-opacity="0.55">PAGE LOAD</text>
+
+  <text x="1124" y="360" font-family="Helvetica, Arial, sans-serif" font-size="16" letter-spacing="3" fill="#ffffff" fill-opacity="0.4">BEFORE</text>
+  <rect x="1124" y="376" width="262" height="26" rx="13" fill="#484B5D"/>
+  <text x="1124" y="436" font-family="Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#ffffff" fill-opacity="0.75">4.0s</text>
+
+  <text x="1124" y="486" font-family="Helvetica, Arial, sans-serif" font-size="16" letter-spacing="3" fill="#ec008c">AFTER</text>
+  <rect x="1124" y="502" width="98" height="26" rx="13" fill="url(#pink)"/>
+  <text x="1124" y="562" font-family="Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#ffffff">1.5s</text>
+
+  <!-- connector -->
+  <path d="M1040 420H1090" stroke="#ec008c" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+  <circle cx="1040" cy="420" r="8" fill="#ec008c"/>
+  <circle cx="1090" cy="420" r="8" fill="#ec008c"/>
+
+  </g>
+
+  <!-- accents -->
+  <circle cx="250" cy="720" r="120" fill="#ec008c" fill-opacity="0.35" filter="url(#soft)"/>
+  <g fill="#ec008c"><circle cx="330" cy="760" r="5"/><circle cx="352" cy="760" r="5" fill-opacity="0.5"/><circle cx="374" cy="760" r="5" fill-opacity="0.25"/></g>
+</svg>

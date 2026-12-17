@@ -3,6 +3,7 @@ import { slideInLeft, slideOutLeft } from '../../components/slider/Slider';
 
 import { colors, fonts, media } from 'theme';
 export const HomePage = styled.div`
+  position: relative;
   min-height: 100vh;
   height: 100%;
   display: flex;
@@ -111,10 +112,76 @@ export const HomeLeftContainer = styled.div`
     min-height: auto;
     text-align: center;
   }
+  ${media.tabletUp} {
+    padding-bottom: 6rem; /* leave room for the stats row below the headline */
+  }
   ${media.mobile} {
     min-width: 0;
     width: 100%;
     justify-content: center;
+  }
+`;
+
+export const HomeStats = styled.ul`
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 0 8px ${colors.black}, 0 0 16px ${colors.black};
+  ${media.tabletDown} {
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 0.8rem;
+  }
+  ${media.mobile} {
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0 1.25rem;
+    margin: auto 0 0.8rem; /* pushes stats and the blurb to the bottom */
+  }
+  ${media.tabletUp} {
+    position: absolute;
+    left: 3rem;
+    bottom: 3rem;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    ${media.tabletDown} {
+      align-items: center;
+      text-align: center;
+    }
+    ${media.mobile} {
+      flex: 1;
+    }
+  }
+  strong {
+    font-family: \${fonts.body};
+    font-weight: normal;
+    font-size: 1.4rem;
+    line-height: 1.1;
+    color: \${colors.primary};
+    white-space: nowrap;
+    ${media.mobile} {
+      font-size: 1.05rem;
+    }
+  }
+  span {
+    font-family: \${fonts.bodyLight};
+    font-size: 0.7rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    color: \${colors.whiteLight};
+    white-space: nowrap;
+    ${media.mobile} {
+      font-size: 0.6rem;
+      letter-spacing: 0.06rem;
+      white-space: normal;
+    }
   }
 `;
 
@@ -137,7 +204,6 @@ export const HomeRightContainer = styled.div`
   }
   ${media.mobile} {
     padding: 0 1.25rem;
-    margin-top: auto; /* sit at the bottom of the screen */
   }
   .hero-buttons {
     display: flex;
@@ -151,10 +217,38 @@ export const HomeRightContainer = styled.div`
     }
     ${media.mobile} {
       padding-top: 0.6rem;
+      gap: 0.75rem; /* two buttons and the CV link share one row on a phone */
+      flex-wrap: nowrap;
+      align-items: center;
       button {
-        padding: 6px 22px;
+        padding: 6px 16px;
         font-size: 14px;
         height: auto;
+      }
+    }
+    .cv-link {
+      flex-basis: 100%; /* sits on its own line under the buttons */
+      font-family: ${fonts.bodyMedium};
+      font-size: 0.8rem;
+      letter-spacing: 0.1rem;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-shadow: 0 0 8px ${colors.black}, 0 0 16px ${colors.black};
+      color: ${colors.white};
+      transition: color 0.2s;
+      ${media.tabletDown} {
+        text-align: center;
+      }
+      ${media.mobile} {
+        flex-basis: auto;
+        font-size: 0.7rem;
+        letter-spacing: 0.06rem;
+        white-space: nowrap;
+      }
+      &:hover,
+      &:focus-visible {
+        color: ${colors.primary};
       }
     }
   }

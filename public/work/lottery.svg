@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="A row of lottery balls above a website wireframe">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a0020"/>
+      <stop offset="0.5" stop-color="#0a0a0f"/>
+      <stop offset="1" stop-color="#3d444b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#ec008c" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ec008c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ballPink" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ff8ad0"/>
+      <stop offset="0.45" stop-color="#ec008c"/>
+      <stop offset="1" stop-color="#6b0041"/>
+    </radialGradient>
+    <radialGradient id="ballWhite" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#dcdde6"/>
+      <stop offset="1" stop-color="#8a8c9c"/>
+    </radialGradient>
+    <radialGradient id="ballGrey" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#8a909a"/>
+      <stop offset="0.5" stop-color="#484b5d"/>
+      <stop offset="1" stop-color="#15161f"/>
+    </radialGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff3db0"/>
+      <stop offset="1" stop-color="#b8006e"/>
+    </linearGradient>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="26" stdDeviation="22" flood-color="#000" flood-opacity="0.7"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <ellipse cx="800" cy="360" rx="640" ry="360" fill="url(#glow)"/>
+
+  <!-- balls -->
+  <g font-family="Helvetica, Arial, sans-serif" font-weight="800" text-anchor="middle">
+    <g filter="url(#shadow)">
+      <circle cx="330" cy="330" r="88" fill="url(#ballWhite)"/>
+      <circle cx="518" cy="262" r="88" fill="url(#ballPink)"/>
+      <circle cx="706" cy="330" r="88" fill="url(#ballGrey)"/>
+      <circle cx="894" cy="262" r="88" fill="url(#ballWhite)"/>
+      <circle cx="1082" cy="330" r="88" fill="url(#ballPink)"/>
+      <circle cx="1270" cy="262" r="88" fill="url(#ballGrey)"/>
+    </g>
+    <g>
+      <circle cx="330" cy="330" r="42" fill="#fff" fill-opacity="0.92"/>
+      <circle cx="518" cy="262" r="42" fill="#fff" fill-opacity="0.92"/>
+      <circle cx="706" cy="330" r="42" fill="#fff" fill-opacity="0.92"/>
+      <circle cx="894" cy="262" r="42" fill="#fff" fill-opacity="0.92"/>
+      <circle cx="1082" cy="330" r="42" fill="#fff" fill-opacity="0.92"/>
+      <circle cx="1270" cy="262" r="42" fill="#fff" fill-opacity="0.92"/>
+    </g>
+    <g font-size="46" fill="#0a0a0f">
+      <text x="330" y="347">7</text>
+      <text x="518" y="279">14</text>
+      <text x="706" y="347">23</text>
+      <text x="894" y="279">31</text>
+      <text x="1082" y="347">38</text>
+      <text x="1270" y="279">45</text>
+    </g>
+    <!-- highlights -->
+    <g fill="#fff" fill-opacity="0.35">
+      <ellipse cx="300" cy="288" rx="26" ry="14" transform="rotate(-35 300 288)"/>
+      <ellipse cx="488" cy="220" rx="26" ry="14" transform="rotate(-35 488 220)"/>
+      <ellipse cx="676" cy="288" rx="26" ry="14" transform="rotate(-35 676 288)"/>
+      <ellipse cx="864" cy="220" rx="26" ry="14" transform="rotate(-35 864 220)"/>
+      <ellipse cx="1052" cy="288" rx="26" ry="14" transform="rotate(-35 1052 288)"/>
+      <ellipse cx="1240" cy="220" rx="26" ry="14" transform="rotate(-35 1240 220)"/>
+    </g>
+  </g>
+
+  <!-- website wireframe -->
+  <g filter="url(#shadow)">
+    <rect x="360" y="500" width="880" height="330" rx="26" fill="#0d0d14" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+  </g>
+  <path d="M360 556h880" stroke="#fff" stroke-opacity="0.1" stroke-width="2"/>
+  <circle cx="398" cy="528" r="7" fill="#ec008c"/>
+  <circle cx="424" cy="528" r="7" fill="#fff" fill-opacity="0.25"/>
+  <circle cx="450" cy="528" r="7" fill="#fff" fill-opacity="0.25"/>
+  <rect x="540" y="515" width="520" height="26" rx="13" fill="#fff" fill-opacity="0.07"/>
+
+  <rect x="400" y="590" width="120" height="16" rx="8" fill="#fff" fill-opacity="0.6"/>
+  <g fill="#fff" fill-opacity="0.18">
+    <rect x="860" y="590" width="50" height="16" rx="8"/><rect x="926" y="590" width="50" height="16" rx="8"/><rect x="992" y="590" width="50" height="16" rx="8"/>
+  </g>
+  <rect x="1060" y="586" width="140" height="24" rx="12" fill="url(#pink)"/>
+
+  <rect x="400" y="640" width="440" height="150" rx="18" fill="url(#pink)"/>
+  <rect x="432" y="672" width="190" height="14" rx="7" fill="#fff" fill-opacity="0.6"/>
+  <rect x="432" y="698" width="330" height="30" rx="15" fill="#fff"/>
+  <rect x="432" y="744" width="120" height="28" rx="14" fill="#0a0a0f"/>
+
+  <g fill="#fff" fill-opacity="0.07" stroke="#fff" stroke-opacity="0.12" stroke-width="1.5">
+    <rect x="870" y="640" width="150" height="150" rx="16"/>
+    <rect x="1040" y="640" width="160" height="150" rx="16"/>
+  </g>
+  <circle cx="945" cy="700" r="30" fill="url(#ballPink)"/>
+  <circle cx="1120" cy="700" r="30" fill="url(#ballGrey)"/>
+  <rect x="900" y="750" width="90" height="10" rx="5" fill="#fff" fill-opacity="0.4"/>
+  <rect x="1072" y="750" width="96" height="10" rx="5" fill="#fff" fill-opacity="0.4"/>
+
+  <circle cx="1400" cy="760" r="90" fill="#ec008c" fill-opacity="0.35" filter="url(#soft)"/>
+</svg>

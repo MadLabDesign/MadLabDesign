@@ -1,11 +1,11 @@
 ---
 title: How I cut page load time from about 4s to about 1.5s
 date: 2026-12-16
-summary: A new front-end architecture for a daily-deals site with around 2 million visitors a month took the average page load from about 4 seconds to about 1.5.
+summary: A new front-end architecture for a busy e-commerce site with millions of visitors a month took the average page load from about 4 seconds to about 1.5.
 tags: performance, e-commerce
 ---
 
-On a daily-deals site, shoppers decide fast. A deal can be live for a single day, so every second a page spends loading is a second someone can spend deciding to go elsewhere. That was the situation at OneDayOnly, a platform with around 2 million visitors a month, and it is why page speed became the most important thing I worked on.
+On a busy e-commerce site, shoppers decide fast. Offers can be time-limited, so every second a page spends loading is a second someone can spend deciding to go elsewhere. That was the situation on a platform with millions of visitors a month, and it is why page speed became the most important thing I worked on.
 
 ## The problem
 
@@ -27,7 +27,7 @@ A fast site stays fast only if the way you ship changes is sound. Alongside the 
 
 ## The result
 
-The average page load went from about 4 seconds to about 1.5 seconds, on a platform with around 2 million visitors a month. Pages now load in roughly a third of the time they used to, and the team has a clear, repeatable way to keep delivering on top of it.
+The average page load went from about 4 seconds to about 1.5 seconds, on a platform with millions of visitors a month. Pages now load in roughly a third of the time they used to, and the team has a clear, repeatable way to keep delivering on top of it.
 
 ## What I took from it
 

@@ -27,7 +27,7 @@ export const pages: PageMeta[] = [
     path: '/about',
     title: 'About Blaine Lingard | MadLab Design',
     description:
-      'Senior Software Engineer at OneDayOnly, leading front-end decisions for a platform with ~2M monthly visitors. Design roots, React and TypeScript, based in Cape Town.',
+      'Senior software engineer leading front-end decisions and delivery for e-commerce products. Design roots, React and TypeScript, based in Cape Town.',
   },
   {
     path: '/work',

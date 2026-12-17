@@ -62,8 +62,11 @@ const body = (path: string, posts: NoscriptPost[]): string => {
   if (path === '/') {
     return `<p>${esc(home.eyebrow)}</p>
 <h1>${esc(home.headline)}</h1>
+<ul>${home.stats
+      .map(s => `<li>${esc(s.value)} ${esc(s.label)}</li>`)
+      .join('')}</ul>
 <p>${esc(home.intro)}</p>
-<p><a href="/work">${esc(home.primaryButton)}</a> · <a href="${CV_PATH}">${esc(
+<p><a href="/contact">${esc(home.hireButton)}</a> · <a href="/work">${esc(home.primaryButton)}</a> · <a href="${CV_PATH}">${esc(
       home.secondaryButton,
     )}</a></p>`;
   }
