@@ -11,6 +11,5 @@ export const fonts = {
   bodySemibold: "'metropolis-semibold'",
   bodyBold: "'metropolis-bold'",
   bodyItalic: "'metropolis-italic'",
-  menu: "'Heebo', sans-serif",
   mono: 'Menlo, Consolas, monospace',
 };

@@ -12,7 +12,7 @@ export function withSiteName(title: string): string {
 }
 
 export const OG_IMAGE = '/og-image.png';
-export const PRIVACY_UPDATED = '16 December 2026';
+export const PRIVACY_UPDATED = '17 December 2026';
 
 export interface PageMeta {
   path: string;

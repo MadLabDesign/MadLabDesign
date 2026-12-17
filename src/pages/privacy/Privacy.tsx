@@ -69,9 +69,8 @@ const Privacy: FunctionComponent = () => {
           </p>
           <h3>4. Fonts</h3>
           <p>
-            The site loads a font from Google Fonts, so Google receives your IP
-            address when a page loads, as with any content fetched from another
-            server.
+            All fonts are hosted on this site, so no font provider receives your
+            IP address.
           </p>
 
           <h2>Why I use it (lawful basis)</h2>
@@ -90,7 +89,7 @@ const Privacy: FunctionComponent = () => {
           <h2>Who I share it with</h2>
           <p>
             Only the service providers named above (Web3Forms for the contact
-            form, Google for analytics and fonts). I do not sell your
+            form, Google for analytics). I do not sell your
             information or use it for marketing. These providers may process
             data on servers outside South Africa. Where that happens, I rely on
             them to protect it to a standard that is comparable to POPIA.
