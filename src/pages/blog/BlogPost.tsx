@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useEffect, useState } from 'react';
 import Seo from 'components/seo/Seo';
-import { SITE_URL, SITE_NAME } from 'content/seo';
+import { SITE_URL, withSiteName } from 'content/seo';
 import { Link, Redirect, RouteComponentProps } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -94,7 +94,7 @@ const BlogPost: FunctionComponent<RouteComponentProps<{ slug: string }>> = ({
     <WorkPage>
       {post && (
         <Seo
-          title={`${post.title} | ${SITE_NAME}`}
+          title={withSiteName(post.title)}
           description={post.summary || post.title}
           path={`/blog/${post.slug}`}
           type="article"

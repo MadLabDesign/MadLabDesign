@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import fs from 'fs';
 import path from 'path';
-import { pages, SITE_URL } from './src/content/seo';
+import { pages, SITE_URL, withSiteName } from './src/content/seo';
 import { caseStudies } from './src/content/caseStudies';
 import { noscriptHtml, NoscriptPost } from './src/content/noscript';
 
@@ -67,7 +67,7 @@ const readPosts = (root: string): RouteMeta[] => {
       const slug = file.replace(/\.md$/, '');
       return {
         path: `/blog/${slug}`,
-        title: `${meta.title || slug} | MadLab Design`,
+        title: withSiteName(meta.title || slug),
         description: meta.summary || meta.title || slug,
         type: 'article' as const,
         lastmod: meta.date,
@@ -151,7 +151,7 @@ const siteSetup = (): Plugin => ({
       ...pages,
       ...caseStudies.map(study => ({
         path: `/work/${study.slug}`,
-        title: `${study.title} | MadLab Design`,
+        title: withSiteName(study.title),
         description: study.summary,
         type: 'article' as const,
       })),

@@ -2,7 +2,7 @@ import styled, { css } from 'styled-components';
 
 import { colors, fonts, media } from 'theme';
 export const SectionTitle = styled.h2`
-  font-family: ${fonts.bodyMedium};
+  font-family: ${fonts.title};
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.3rem;
@@ -31,7 +31,7 @@ export const Swatch = styled.div<{ gradient: string }>`
 
 export const GradientCard = styled.article`
   h3 {
-    font-family: ${fonts.bodyMedium};
+    font-family: ${fonts.title};
     font-size: 1.2rem;
     margin: 0.9rem 0 0.2rem;
     color: ${colors.white};
@@ -56,7 +56,7 @@ const actionStyles = css`
   transition: background-color 0.3s;
   &:hover,
   &:focus {
-    background-color: ${colors.primary};
+    background-color: ${colors.primarySolid};
     color: ${colors.onPrimary};
     outline: none;
   }
@@ -88,10 +88,10 @@ export const DownloadCard = styled.div`
     font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.25rem;
-    color: ${colors.primary};
+    color: ${colors.primaryText};
   }
   h3 {
-    font-family: ${fonts.bodyMedium};
+    font-family: ${fonts.title};
     font-size: 1.3rem;
     margin: 0.5rem 0;
     color: ${colors.white};

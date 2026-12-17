@@ -1,6 +1,8 @@
 // Font stacks. The @font-face rules live in fonts.css.
 export const fonts = {
-  display: "'domine-bold'",
+  /** Titles and headings (Oxanium, self-hosted) */
+  title: "'oxanium', 'metropolis-bold', sans-serif",
+  display: "'oxanium', 'metropolis-bold', sans-serif",
   displayRegular: "'domine-regular', serif",
   bodyExtraLight: "'metropolis-extralight'",
   bodyLight: "'metropolis-light'",

@@ -18,7 +18,7 @@ export const PostItem = styled(Link)`
     border-bottom: 1px solid ${colors.secondary};
   }
   &:hover h2 {
-    color: ${colors.primary};
+    color: ${colors.primaryText};
   }
 `;
 
@@ -65,12 +65,12 @@ export const DraftBadge = styled.span`
   font-size: 0.65rem;
   letter-spacing: 0.15rem;
   border: 1px solid ${colors.primary};
-  color: ${colors.primary};
+  color: ${colors.primaryText};
   vertical-align: middle;
 `;
 
 export const Article = styled.article`
-  max-width: 720px;
+  width: 100%;
 `;
 
 export const ArticleTitle = styled.h1`
@@ -108,7 +108,7 @@ export const Prose = styled.div`
   h2,
   h3,
   h4 {
-    font-family: ${fonts.bodyMedium};
+    font-family: ${fonts.title};
     color: ${colors.white};
     line-height: 1.3;
     margin: 2.5rem 0 0.8rem;
@@ -128,7 +128,7 @@ export const Prose = styled.div`
     margin: 0 0 1.4rem;
   }
   a {
-    color: ${colors.primary};
+    color: ${colors.primaryText};
     text-decoration: underline;
   }
   strong {
@@ -246,7 +246,7 @@ export const ShareBar = styled.div`
     }
     &:hover,
     &:focus-visible {
-      color: ${colors.primary};
+      color: ${colors.primaryText};
     }
     &:focus-visible {
       outline: 2px solid ${colors.primary};

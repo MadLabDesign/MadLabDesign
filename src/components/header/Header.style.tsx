@@ -16,20 +16,6 @@ export const HeaderContainer = styled.div`
   ${media.tabletUp} {
     padding: 0.8rem 1rem 0.8rem 3rem;
   }
-  /* Soft band behind the header so page text never prints through the nav.
-     It sits behind the header items and lets clicks through. */
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 -1.25rem 0;
-    z-index: -1;
-    pointer-events: none;
-    background: linear-gradient(
-      to bottom,
-      ${colors.black} 55%,
-      transparent
-    );
-  }
 `;
 
 export const MenuTab = styled.div`
@@ -71,7 +57,7 @@ export const MenuTab = styled.div`
     top: 0;
     right: auto;
     bottom: auto;
-    background-color: ${colors.primary};
+    background-color: ${colors.primarySolid};
     -webkit-transition: background 0.2s ease-in-out;
     transition: background 0.2s ease-in-out;
   }
@@ -108,7 +94,7 @@ export const MenuTab = styled.div`
 
   .info-is-visible .info-menu-icon::before,
   .info-is-visible .info-menu-icon::after {
-    background-color: ${colors.primary};
+    background-color: ${colors.primarySolid};
     -webkit-transition-delay: 0s, 0.2s;
     transition-delay: 0s, 0.2s;
   }
@@ -132,7 +118,7 @@ export const HireButton = styled(Link)`
   display: inline-block;
   padding: 0.55rem 1.25rem;
   border-radius: 999px;
-  background: ${colors.primary};
+  background: ${colors.primarySolid};
   color: ${colors.onPrimary};
   font-family: ${fonts.bodyMedium};
   font-size: 12px;
@@ -151,52 +137,14 @@ export const HireButton = styled(Link)`
   }
 `;
 
-export const HeaderNav = styled.nav`
+export const HeaderNav = styled.div`
   display: flex;
   align-items: center;
-  gap: 1.5rem;
   margin-left: auto;
   margin-right: 0.5rem;
   z-index: 10;
-  .nav-link {
-    display: none; /* phones keep the menu icon; only Hire me shows */
-    position: relative;
-    padding: 0.4rem 0;
-    font-family: ${fonts.bodyMedium};
-    font-size: 12px;
-    letter-spacing: 0.2rem;
-    text-transform: uppercase;
-    color: ${colors.white};
-    transition: color 0.2s;
-    &::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0.2rem;
-      bottom: 0;
-      height: 2px;
-      background: ${colors.primary};
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.25s;
-    }
-    &:hover,
-    &:focus-visible,
-    &.active {
-      color: ${colors.primary};
-    }
-    &:hover::after,
-    &:focus-visible::after,
-    &.active::after {
-      transform: scaleX(1);
-    }
-  }
   ${media.tabletUp} {
-    gap: 2rem;
     margin-right: 1rem;
-    .nav-link {
-      display: inline-block;
-    }
   }
 `;
 
@@ -205,6 +153,7 @@ export const Brand = styled(Link)`
   position: relative;
   margin: 1rem;
   margin-top: 0.6rem;
+  margin-bottom: 0;
   background-image: url(${img});
   html[data-theme='day'] & {
     background-image: url(${imgDay});

@@ -63,10 +63,10 @@ const Label = styled.button<{ active: boolean }>`
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.3rem;
-  color: ${({ active }) => (active ? colors.primary : colors.whiteLight)};
+  color: ${({ active }) => (active ? colors.primaryText : colors.whiteLight)};
   transition: color 0.3s;
   &:hover {
-    color: ${colors.primary};
+    color: ${colors.primaryText};
   }
 `;
 
@@ -92,7 +92,7 @@ const Thumb = styled.span<{ day: boolean }>`
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: ${colors.primary};
+  background: ${colors.primarySolid};
   transform: translateX(${({ day }) => (day ? '26px' : '0')});
   transition: transform 0.35s cubic-bezier(0.77, 0, 0.175, 1);
 `;

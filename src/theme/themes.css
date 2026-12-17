@@ -11,6 +11,7 @@
   --c-white-faint: rgba(255, 255, 255, 0.15);
   --c-white-wash: rgba(255, 255, 255, 0.08);
   --c-gray-light: #bfbfbf;
+  --c-primary-text: #ec008c;
   --blend-title: screen;
 }
 
@@ -25,6 +26,7 @@
   --c-white-faint: rgba(21, 21, 27, 0.2);
   --c-white-wash: rgba(21, 21, 27, 0.07);
   --c-gray-light: #6b6b75;
+  --c-primary-text: #c4007a;
   --blend-title: normal;
 }
 

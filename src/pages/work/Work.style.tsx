@@ -80,12 +80,12 @@ export const Card = styled(Link)`
     transform: scale(1.05);
   }
   &:hover h2 {
-    color: ${colors.primary};
+    color: ${colors.primaryText};
   }
 `;
 
 export const CardTitle = styled.h2`
-  font-family: ${fonts.bodyMedium};
+  font-family: ${fonts.title};
   font-size: 1.5rem;
   margin: 1.1rem 0 0.4rem;
   color: ${colors.white};
@@ -111,7 +111,7 @@ export const Tags = styled.ul`
     font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.2rem;
-    color: ${colors.primary};
+    color: ${colors.primaryText};
   }
 `;
 
@@ -126,7 +126,7 @@ export const BackLink = styled(Link)`
   text-decoration: none;
   margin-bottom: 2.5rem;
   &:hover {
-    color: ${colors.primary};
+    color: ${colors.primaryText};
   }
 `;
 
@@ -169,7 +169,7 @@ export const Meta = styled.dl`
     font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.25rem;
-    color: ${colors.primary};
+    color: ${colors.primaryText};
     margin-bottom: 0.4rem;
   }
   dd {
@@ -188,7 +188,7 @@ export const Section = styled.section`
     grid-template-columns: 1fr 2fr;
   }
   h3 {
-    font-family: ${fonts.bodyMedium};
+    font-family: ${fonts.title};
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.3rem;
@@ -224,11 +224,11 @@ export const Steps = styled.ol`
       display: block;
       font-size: 0.7rem;
       letter-spacing: 0.3rem;
-      color: ${colors.primary};
+      color: ${colors.primaryText};
       margin-bottom: 0.4rem;
     }
     h4 {
-      font-family: ${fonts.bodyMedium};
+      font-family: ${fonts.title};
       font-size: 1.3rem;
       margin: 0 0 0.4rem;
       color: ${colors.white};
@@ -286,7 +286,7 @@ export const NextLink = styled(Link)`
     }
   }
   &:hover strong {
-    color: ${colors.primary};
+    color: ${colors.primaryText};
   }
 `;
 

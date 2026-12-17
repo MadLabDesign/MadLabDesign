@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import { colors, fonts, media } from 'theme';
 export const SubTitle = styled.h3`
   top: 25%;
-  font-family: ${fonts.bodyMedium};
+  font-family: ${fonts.title};
   font-size: 0.8rem;
   line-height: 5;
   text-transform: uppercase;

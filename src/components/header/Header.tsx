@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   HeaderContainer,
   MenuTab,
@@ -8,19 +8,13 @@ import {
   HireButton,
 } from './Header.style';
 
-const NAV_LINKS = [
-  { to: '/work', label: 'Work' },
-  { to: '/about', label: 'About' },
-  { to: '/blog', label: 'Blog' },
-];
-
 // The icon follows the route, so it stays correct on direct visits,
 // refreshes and the browser's back/forward buttons.
 const Header: React.FunctionComponent = () => {
   const { pathname } = useLocation();
   const menuOpen = pathname.startsWith('/menu');
-  // The home hero has its own Hire me button, so the header nav stays out of the way.
-  const showNav = !menuOpen && pathname !== '/';
+  // The home hero has its own Hire me button, so the header one stays out of the way.
+  const showHire = !menuOpen && pathname !== '/';
 
   return (
     <HeaderContainer>
@@ -40,13 +34,8 @@ const Header: React.FunctionComponent = () => {
           </Link>
         </div>
       </MenuTab>
-      {showNav && (
-        <HeaderNav aria-label="Primary">
-          {NAV_LINKS.map(link => (
-            <NavLink key={link.to} to={link.to} className="nav-link">
-              {link.label}
-            </NavLink>
-          ))}
+      {showHire && (
+        <HeaderNav>
           <HireButton to="/contact">Hire me</HireButton>
         </HeaderNav>
       )}

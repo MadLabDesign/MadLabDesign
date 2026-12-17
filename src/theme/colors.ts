@@ -2,15 +2,19 @@
 export const colors = {
   // Brand
   primary: '#ec008c',
+  /** Pink as TEXT or icons: darker in Day so it passes contrast on white */
+  primaryText: 'var(--c-primary-text)',
+  /** Pink as a FILL behind white text (4.5:1 or better) */
+  primarySolid: '#d4007f',
   primaryTint: 'rgba(236, 0, 140, 0.6)',
   primaryFade: 'rgba(236, 0, 140, 0)',
 
-  // Button pinks (a lighter ramp than the brand colour)
-  buttonBorder: '#e503a8',
-  button: '#fc1fc0',
-  buttonFocus: '#fd47cb',
-  buttonHover: '#ef03af',
-  buttonActive: '#c70392',
+  // Button pinks (all keep white text at 4.5:1 or better)
+  buttonBorder: '#d4007f',
+  button: '#d4007f',
+  buttonFocus: '#e0108a',
+  buttonHover: '#c4006f',
+  buttonActive: '#a80061',
 
   // Surfaces
   // The surface/text tokens below switch between Night and Day (see themes.css).

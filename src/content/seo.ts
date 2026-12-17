@@ -5,6 +5,12 @@
 
 export const SITE_URL = 'https://madlab.design';
 export const SITE_NAME = 'MadLab Design';
+/** Adds " | MadLab Design" unless that would push the title past ~60 characters */
+export function withSiteName(title: string): string {
+  const full = `${title} | ${SITE_NAME}`;
+  return full.length <= 60 ? full : title;
+}
+
 export const OG_IMAGE = '/og-image.png';
 export const PRIVACY_UPDATED = '16 December 2026';
 
@@ -19,9 +25,9 @@ export interface PageMeta {
 export const pages: PageMeta[] = [
   {
     path: '/',
-    title: 'Blaine Lingard | Senior Front-end Engineer & UX/UI Designer, Cape Town',
+    title: 'Blaine Lingard | Front-end Engineer & UX/UI Designer',
     description:
-      'Senior front-end engineer and UX/UI designer in Cape Town. 15+ years planning, designing and shipping fast e-commerce products with React, Next.js and TypeScript.',
+      'Senior front-end engineer and UX/UI designer in Cape Town. 15+ years planning, designing and shipping fast products with React, Next.js and TypeScript.',
   },
   {
     path: '/about',
@@ -62,7 +68,7 @@ export const pages: PageMeta[] = [
   {
     path: '/menu',
     title: 'Menu | MadLab Design',
-    description: 'Site menu.',
+    description: 'Site menu for MadLab Design: work, about, blog, freebies and contact.',
     noindex: true,
   },
 ];

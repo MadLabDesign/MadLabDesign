@@ -4,6 +4,17 @@
  * ------------------------------------------------------------------- */
 
 /*
+ * oxanium (titles). One variable file covers weights 500 to 700.
+================================================================================ */
+@font-face {
+  font-family: 'oxanium';
+  src: url('../assets/fonts/oxanium/oxanium-latin.woff2') format('woff2');
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
  * domine
 ================================================================================ */
 @font-face {

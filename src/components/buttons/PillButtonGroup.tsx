@@ -93,7 +93,7 @@ const MovingTab = styled.div<MovingTabProps>`
 	height: 32px;
 	width: ${({ width }) => width}px;
 	min-width: 80px;
-	// background-color: ${colors.primary};
+	// background-color: ${colors.primarySolid};
     // border-radius: 20px;
     border-bottom: 1px solid ${colors.primary};
 	position: absolute;
@@ -135,7 +135,7 @@ const Tab = styled.div<TabProps>`
   ${({ selected }) =>
     selected
       ? `
-        color: ${colors.primary};
+        color: ${colors.primaryText};
         font-weight: 600;
     `
       : `
