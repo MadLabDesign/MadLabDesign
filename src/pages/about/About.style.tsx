@@ -1,8 +1,7 @@
 import styled, { keyframes } from 'styled-components';
 
 import img from '../../assets/images/buddy-and-me.jpg';
-import meImg from '../../assets/images/me-bw.webp';
-import meImgActive from '../../assets/images/me-bw-hover.webp';
+import apeImg from '../../assets/images/ape-turntable.webp';
 import touchCursor from '../../assets/images/touch.svg';
 
 import { colors, fonts, media, nightScope } from 'theme';
@@ -185,18 +184,75 @@ export const ScrollDown = styled.button`
   }
 `;
 
+/* The source picture holds three views of the same character side by side
+   (turned left, facing front, turned right). Each frame below shows one third
+   of it, and the frames cross-fade left, front, right, front to look like a
+   turntable. */
+const turn = keyframes`
+  0%, 21%, 100% { opacity: 1; }
+  29%, 96% { opacity: 0; }
+`;
+const turnFront = keyframes`
+  0%, 21%, 100% { opacity: 0; }
+  29%, 46% { opacity: 1; }
+  54%, 71% { opacity: 0; }
+  79%, 96% { opacity: 1; }
+`;
+const turnRight = keyframes`
+  0%, 46%, 79%, 100% { opacity: 0; }
+  54%, 71% { opacity: 1; }
+`;
+const bob = keyframes`
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+`;
+
 export const ProfileImage = styled.div`
-  display: flex;
   position: relative;
-  min-width: 100%;
-  min-height: 300px;
-  background-image: url(${meImg});
-  background-position: center top;
-  background-size: contain;
-  background-repeat: no-repeat;
-  transition: all 300ms ease-in-out;
-  &:hover {
-    background-image: url(${meImgActive});
+  width: 100%;
+  aspect-ratio: 448 / 756; /* one third of the 1344 x 756 source */
+  /* The picture has a transparent backdrop; only the cropped waist needs a fade */
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  animation: ${bob} 5s ease-in-out infinite;
+  ${media.mobile} {
+    max-width: 240px; /* columns stack on phones, so keep it from filling the screen */
+    margin: 1rem auto;
+  }
+  span {
+    position: absolute;
+    inset: 0;
+    background: url(${apeImg}) no-repeat;
+    background-size: 300% 100%;
+    opacity: 0;
+    animation-duration: 8s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  .turn-left {
+    background-position: 0 0;
+    opacity: 1;
+    animation-name: ${turn};
+  }
+  .turn-front {
+    background-position: 50% 0;
+    animation-name: ${turnFront};
+  }
+  .turn-right {
+    background-position: 100% 0;
+    animation-name: ${turnRight};
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    span {
+      animation: none;
+    }
+    .turn-left {
+      opacity: 0;
+    }
+    .turn-front {
+      opacity: 1;
+    }
   }
 `;
 

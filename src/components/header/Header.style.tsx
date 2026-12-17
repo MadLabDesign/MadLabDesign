@@ -16,6 +16,20 @@ export const HeaderContainer = styled.div`
   ${media.tabletUp} {
     padding: 0.8rem 1rem 0.8rem 3rem;
   }
+  /* Soft band behind the header so page text never prints through the nav.
+     It sits behind the header items and lets clicks through. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -1.25rem 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      ${colors.black} 55%,
+      transparent
+    );
+  }
 `;
 
 export const MenuTab = styled.div`
