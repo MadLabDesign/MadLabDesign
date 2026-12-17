@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import { slideInLeft, slideOutLeft } from '../../components/slider/Slider';
 
 import { colors, fonts, media } from 'theme';
-export const HomePage = styled.div`
+export const HomePage = styled.main.attrs({ id: 'main' })`
   position: relative;
   min-height: 100vh;
   height: 100%;

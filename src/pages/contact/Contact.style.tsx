@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import { slideInLeft, slideOutLeft } from '../../components/slider/Slider';
 
 import { colors, media } from 'theme';
-export const ContactContainer = styled.div`
+export const ContactContainer = styled.main.attrs({ id: 'main' })`
   background-color: ${colors.black};
 
   color: ${colors.white};

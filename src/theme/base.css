@@ -132,6 +132,15 @@ a {
   transition: color 0.6s cubic-bezier(0.165, 0.84, 0.44, 0.4);
 
 }
+/* Visible keyboard focus everywhere; components must not remove it */
+:focus-visible {
+  outline: 2px solid var(--c-primary-text);
+  outline-offset: 3px;
+}
+/* The skip link moves focus to <main>; it is not a control, so no ring */
+main:focus {
+  outline: none;
+}
 a:hover {
   color: var(--c-primary-text);
 }

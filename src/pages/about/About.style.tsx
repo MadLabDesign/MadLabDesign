@@ -1,11 +1,11 @@
 import styled, { keyframes } from 'styled-components';
 
-import img from '../../assets/images/buddy-and-me.jpg';
+import img from '../../assets/images/buddy-and-me.webp';
 import apeImg from '../../assets/images/ape-turntable.webp';
 import touchCursor from '../../assets/images/touch.svg';
 
 import { colors, fonts, media, nightScope } from 'theme';
-export const AboutContainer = styled.div`
+export const AboutContainer = styled.main.attrs({ id: 'main' })`
   background-color: ${colors.black};
   display: block;
   flex-direction: column;
@@ -63,7 +63,8 @@ export const AboutRight = styled.section`
       font-weight: normal;
     }
     &.drop-cap::first-letter {
-      font-family: ${fonts.displayRegular};
+      font-family: ${fonts.title};
+      font-weight: 600;
       color: ${colors.primaryText};
       font-size: 70px;
       line-height: 1;
