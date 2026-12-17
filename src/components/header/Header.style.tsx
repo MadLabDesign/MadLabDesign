@@ -114,6 +114,78 @@ export const MenuTab = styled.div`
   }
 `;
 
+export const HireButton = styled(Link)`
+  display: inline-block;
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  background: ${colors.primary};
+  color: ${colors.onPrimary};
+  font-family: ${fonts.bodyMedium};
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.2s;
+  &:hover,
+  &:focus-visible {
+    background: ${colors.buttonHover};
+    color: ${colors.onPrimary};
+  }
+  &:active {
+    background: ${colors.buttonActive};
+  }
+`;
+
+export const HeaderNav = styled.nav`
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-left: auto;
+  margin-right: 0.5rem;
+  z-index: 10;
+  .nav-link {
+    display: none; /* phones keep the menu icon; only Hire me shows */
+    position: relative;
+    padding: 0.4rem 0;
+    font-family: ${fonts.bodyMedium};
+    font-size: 12px;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    color: ${colors.white};
+    transition: color 0.2s;
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0.2rem;
+      bottom: 0;
+      height: 2px;
+      background: ${colors.primary};
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s;
+    }
+    &:hover,
+    &:focus-visible,
+    &.active {
+      color: ${colors.primary};
+    }
+    &:hover::after,
+    &:focus-visible::after,
+    &.active::after {
+      transform: scaleX(1);
+    }
+  }
+  ${media.tabletUp} {
+    gap: 2rem;
+    margin-right: 1rem;
+    .nav-link {
+      display: inline-block;
+    }
+  }
+`;
+
 export const Brand = styled(Link)`
   color: ${colors.white};
   position: relative;

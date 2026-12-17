@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="A mobile payment screen with a scan square, colour swatches and a connected prototype flow">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3d444b"/>
+      <stop offset="0.5" stop-color="#16101a"/>
+      <stop offset="1" stop-color="#2a0020"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0" stop-color="#ec008c" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ec008c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff3db0"/>
+      <stop offset="1" stop-color="#b8006e"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1b26"/>
+      <stop offset="1" stop-color="#0a0a10"/>
+    </linearGradient>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-20%" width="160%" height="150%">
+      <feDropShadow dx="0" dy="30" stdDeviation="30" flood-color="#000" flood-opacity="0.7"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <ellipse cx="800" cy="500" rx="460" ry="420" fill="url(#glow)"/>
+
+  <!-- prototype flow lines -->
+  <g fill="none" stroke="#ec008c" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round">
+    <path d="M520 400C580 400 600 440 650 440"/>
+    <path d="M950 440C1000 440 1020 400 1080 400"/>
+  </g>
+  <circle cx="520" cy="400" r="8" fill="#ec008c"/>
+  <circle cx="1080" cy="400" r="8" fill="#ec008c"/>
+
+  <!-- left phone (flow frame) -->
+  <g transform="translate(300 200) rotate(-6 100 250)">
+    <rect width="210" height="430" rx="34" fill="#0d0d14" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2.5"/>
+    <rect x="22" y="40" width="166" height="20" rx="10" fill="#fff" fill-opacity="0.55"/>
+    <rect x="22" y="76" width="110" height="12" rx="6" fill="#fff" fill-opacity="0.2"/>
+    <g fill="#fff" fill-opacity="0.07" stroke="#fff" stroke-opacity="0.1">
+      <rect x="22" y="120" width="166" height="62" rx="14"/>
+      <rect x="22" y="196" width="166" height="62" rx="14"/>
+      <rect x="22" y="272" width="166" height="62" rx="14"/>
+    </g>
+    <circle cx="52" cy="151" r="14" fill="#ec008c"/>
+    <circle cx="52" cy="227" r="14" fill="#fff" fill-opacity="0.35"/>
+    <circle cx="52" cy="303" r="14" fill="#fff" fill-opacity="0.35"/>
+    <rect x="22" y="362" width="166" height="38" rx="19" fill="url(#pink)"/>
+  </g>
+
+  <!-- right phone (flow frame) -->
+  <g transform="translate(1090 220) rotate(6 100 250)">
+    <rect width="210" height="430" rx="34" fill="#0d0d14" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2.5"/>
+    <circle cx="105" cy="130" r="56" fill="url(#pink)"/>
+    <path d="M80 130l18 19 34-38" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="48" y="224" width="114" height="16" rx="8" fill="#fff" fill-opacity="0.7"/>
+    <rect x="66" y="254" width="78" height="11" rx="5.5" fill="#fff" fill-opacity="0.25"/>
+    <rect x="22" y="362" width="166" height="38" rx="19" fill="#fff" fill-opacity="0.12"/>
+  </g>
+
+  <!-- hero phone -->
+  <g filter="url(#shadow)">
+    <rect x="640" y="90" width="320" height="720" rx="56" fill="#08080d" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3"/>
+  </g>
+  <rect x="656" y="106" width="288" height="688" rx="42" fill="url(#screen)"/>
+  <rect x="750" y="124" width="100" height="26" rx="13" fill="#000"/>
+
+  <rect x="684" y="184" width="130" height="16" rx="8" fill="#fff" fill-opacity="0.45"/>
+  <rect x="684" y="216" width="200" height="30" rx="15" fill="#fff" fill-opacity="0.92"/>
+
+  <!-- scan square -->
+  <rect x="696" y="290" width="208" height="208" rx="26" fill="#fff"/>
+  <g fill="#0a0a10">
+    <rect x="716" y="310" width="52" height="52" rx="8"/><rect x="832" y="310" width="52" height="52" rx="8"/><rect x="716" y="426" width="52" height="52" rx="8"/>
+  </g>
+  <g fill="#fff">
+    <rect x="726" y="320" width="32" height="32" rx="4"/><rect x="842" y="320" width="32" height="32" rx="4"/><rect x="726" y="436" width="32" height="32" rx="4"/>
+  </g>
+  <g fill="#ec008c">
+    <rect x="735" y="329" width="14" height="14" rx="2"/><rect x="851" y="329" width="14" height="14" rx="2"/><rect x="735" y="445" width="14" height="14" rx="2"/>
+  </g>
+  <g fill="#0a0a10">
+    <rect x="788" y="312" width="14" height="14"/><rect x="808" y="332" width="14" height="14"/><rect x="788" y="352" width="14" height="14"/>
+    <rect x="768" y="382" width="14" height="14"/><rect x="808" y="392" width="14" height="14"/><rect x="838" y="382" width="14" height="14"/>
+    <rect x="788" y="412" width="14" height="14"/><rect x="828" y="432" width="14" height="14"/><rect x="858" y="412" width="14" height="14"/>
+    <rect x="788" y="452" width="14" height="14"/><rect x="858" y="452" width="14" height="14"/>
+  </g>
+  <rect x="772" y="368" width="56" height="56" rx="14" fill="url(#pink)"/>
+
+  <rect x="684" y="540" width="232" height="14" rx="7" fill="#fff" fill-opacity="0.22"/>
+  <rect x="684" y="566" width="150" height="10" rx="5" fill="#fff" fill-opacity="0.12"/>
+  <rect x="684" y="640" width="232" height="64" rx="32" fill="url(#pink)"/>
+  <rect x="760" y="666" width="80" height="12" rx="6" fill="#fff"/>
+  <rect x="770" y="750" width="60" height="6" rx="3" fill="#fff" fill-opacity="0.5"/>
+
+  <!-- style-library swatches -->
+  <g filter="url(#shadow)">
+    <rect x="250" y="690" width="320" height="86" rx="43" fill="#0b0b12" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+  </g>
+  <circle cx="306" cy="733" r="22" fill="#ec008c"/>
+  <circle cx="362" cy="733" r="22" fill="#3d444b"/>
+  <circle cx="418" cy="733" r="22" fill="#ffffff"/>
+  <circle cx="474" cy="733" r="22" fill="#1a0014" stroke="#fff" stroke-opacity="0.3" stroke-width="2"/>
+  <g filter="url(#shadow)">
+    <rect x="1030" y="120" width="190" height="86" rx="43" fill="#0b0b12" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+  </g>
+  <text x="1125" y="178" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" fill="#fff">Aa</text>
+</svg>
