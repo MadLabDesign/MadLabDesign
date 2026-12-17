@@ -11,6 +11,10 @@ export function withSiteName(title: string): string {
   return full.length <= 60 ? full : title;
 }
 
+/** Canonical address of a page. Every page ends in a slash, because the server redirects /work to /work/. */
+export const pageUrl = (path: string) =>
+  `${SITE_URL}${path.replace(/\/+$/, '')}/`;
+
 export const OG_IMAGE = '/og-image.png';
 export const PRIVACY_UPDATED = '17 December 2026';
 
