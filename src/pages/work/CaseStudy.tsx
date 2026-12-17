@@ -52,7 +52,7 @@ const CaseStudy: FunctionComponent<RouteComponentProps<{ slug: string }>> = ({
 
         <Meta>
           <div>
-            <dt>Client</dt>
+            <dt>{study.clientLabel || 'Client'}</dt>
             <dd>{study.client}</dd>
           </div>
           <div>
@@ -90,14 +90,16 @@ const CaseStudy: FunctionComponent<RouteComponentProps<{ slug: string }>> = ({
           <h3>The result</h3>
           <div>
             <p>{study.results}</p>
-            <Metrics>
-              {study.metrics.map(metric => (
-                <Metric key={metric.label}>
-                  <strong>{metric.value}</strong>
-                  <span>{metric.label}</span>
-                </Metric>
-              ))}
-            </Metrics>
+            {study.metrics.length > 0 && (
+              <Metrics>
+                {study.metrics.map(metric => (
+                  <Metric key={metric.label}>
+                    <strong>{metric.value}</strong>
+                    <span>{metric.label}</span>
+                  </Metric>
+                ))}
+              </Metrics>
+            )}
           </div>
         </Section>
 

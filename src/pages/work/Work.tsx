@@ -26,8 +26,8 @@ const Work: FunctionComponent = () => (
       <SubTitle className="animated slideInLeft">selected work</SubTitle>
       <PageTitle className="animated slideInLeft">Work</PageTitle>
       <Intro className="animated slideInUp">
-        A few projects where design and code worked together to solve a real
-        problem. Open one to see the story behind it.
+        A few projects where design and code are engineered together to solve a
+        real problem. Open one to see the story behind it.
       </Intro>
 
       <Grid>

@@ -108,9 +108,11 @@ ${about.paragraphs.map(p => `<p>${esc(p)}</p>`).join('\n')}
       .join('')}</ol>
 <h2>The result</h2>
 <p>${esc(c.results)}</p>
-<ul>${c.metrics
-      .map(m => `<li><strong>${esc(m.value)}</strong> ${esc(m.label)}</li>`)
-      .join('')}</ul>`;
+${c.metrics.length
+      ? `<ul>${c.metrics
+          .map(m => `<li><strong>${esc(m.value)}</strong> ${esc(m.label)}</li>`)
+          .join('')}</ul>`
+      : ''}`;
   }
   if (path === '/blog') {
     return `<h1>Blog</h1>
