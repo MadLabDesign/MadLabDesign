@@ -4,13 +4,13 @@ import ContactForm, { FieldConfig } from './ContactForm';
 const rows: FieldConfig[][] = [
   [
     { name: 'name', label: 'Name', required: true },
-    { name: 'title', label: 'Title' },
+    { name: 'phone', label: 'Contact number', type: 'tel' },
     { name: 'company', label: 'Company' },
   ],
   [
     { name: 'email', label: 'Email', type: 'email', required: true },
     { name: 'website', label: 'Website' },
-    { name: 'start_date', label: 'Desired start date' },
+    { name: 'start_date', label: 'Desired start date', type: 'date' },
   ],
 ];
 

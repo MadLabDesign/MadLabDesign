@@ -86,6 +86,9 @@ const Container = styled.nav`
   ${media.mobile} {
     width: 100%;
     min-width: 0;
+    height: auto;
+    align-items: stretch;
+    gap: 4px;
   }
 `;
 
@@ -125,10 +128,17 @@ const Tab = styled.div<TabProps>`
     width: auto;
     flex: 1 1 0;
     min-width: 0;
-    padding-left: 4px;
-    padding-right: 4px;
+    height: auto;
+    min-height: 44px; /* comfortable tap target */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 4px;
     font-size: 12px;
+    line-height: 1.25;
     letter-spacing: 0.04rem;
+    white-space: normal; /* long labels wrap onto two lines instead of overlapping */
+    overflow-wrap: anywhere;
     border-bottom: 1px solid
       ${({ selected }) => (selected ? colors.primary : 'transparent')};
   }

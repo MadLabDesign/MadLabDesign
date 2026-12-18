@@ -15,7 +15,7 @@ export interface Freebie {
   /** Small label, e.g. "Figma", "Icons", "Template" */
   type: string;
   href: string;
-  /** Image shown by the Preview button. Leave out for no preview. */
+  /** Image (or MP4 video) shown on the card and by the Preview button. Leave out for no preview. */
   preview?: string;
 }
 
@@ -40,6 +40,20 @@ export const freebies: Freebie[] = [
     type: 'Wallpaper',
     href: '/downloads/cool-ape-trio.jpg',
     preview: '/downloads/cool-ape-trio.jpg',
+  },
+  {
+    title: 'Cool ape in a tuxedo',
+    description: 'A moody 3D ape in a black tux and bow tie, perfect for a phone wallpaper (JPG, 1449 × 2576).',
+    type: 'Wallpaper',
+    href: '/downloads/cool-ape-tuxedo.jpg',
+    preview: '/downloads/cool-ape-tuxedo.jpg',
+  },
+  {
+    title: 'Cool ape video',
+    description: 'A short looping clip to use as a live wallpaper or social background (MP4).',
+    type: 'Video',
+    href: '/downloads/cool-ape-video.mp4',
+    preview: '/downloads/cool-ape-video.mp4',
   },
   {
     title: 'Claude QA checklist plugin',
