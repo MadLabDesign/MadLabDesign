@@ -1,7 +1,13 @@
-import React, { FunctionComponent } from 'react';
+import React, { FunctionComponent, useEffect } from 'react';
 import Seo from 'components/seo/Seo';
+import CountUp from 'components/motion/CountUp';
 import { withSiteName } from 'content/seo';
-import { Link, Redirect, RouteComponentProps } from 'react-router-dom';
+import {
+  Link,
+  Redirect,
+  RouteComponentProps,
+  useHistory,
+} from 'react-router-dom';
 import { Buttons } from '../../components/buttons/Button';
 import { caseStudies, findCaseStudy } from 'content/caseStudies';
 import {
@@ -25,6 +31,19 @@ const CaseStudy: FunctionComponent<RouteComponentProps<{ slug: string }>> = ({
   match,
 }) => {
   const study = findCaseStudy(match.params.slug);
+  const history = useHistory();
+
+  // Arriving from "Next project" (or any link while scrolled down): glide back
+  // to the top instead of landing part-way down the new page. Not on Back or
+  // Forward: the browser restores the old position and we leave it alone.
+  useEffect(() => {
+    if (history.action === 'POP' || window.scrollY <= 0) return;
+    const reduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  }, [match.params.slug]);
+
   if (!study) return <Redirect to="/work" />;
 
   const index = caseStudies.indexOf(study);
@@ -94,7 +113,7 @@ const CaseStudy: FunctionComponent<RouteComponentProps<{ slug: string }>> = ({
               <Metrics>
                 {study.metrics.map(metric => (
                   <Metric key={metric.label}>
-                    <strong>{metric.value}</strong>
+                    <CountUp value={metric.value} />
                     <span>{metric.label}</span>
                   </Metric>
                 ))}

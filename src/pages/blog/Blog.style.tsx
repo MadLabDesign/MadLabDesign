@@ -17,6 +17,27 @@ export const PostItem = styled(Link)`
   &:last-child {
     border-bottom: 1px solid ${colors.secondary};
   }
+  position: relative;
+  transition: padding-left 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  &::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    height: 1px;
+    width: 100%;
+    background: ${colors.primary};
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  &:hover,
+  &:focus-visible {
+    padding-left: 1rem;
+    &::before {
+      transform: scaleX(1);
+    }
+  }
   &:hover h2 {
     color: ${colors.primaryText};
   }

@@ -69,6 +69,7 @@ export const Cover = styled.div<{ colors: [string, string]; image?: string }>`
 
 export const CoverFrame = styled.div`
   overflow: hidden;
+  transition: box-shadow 0.4s;
   border-bottom: 2px solid ${colors.primary};
 `;
 
@@ -76,8 +77,15 @@ export const Card = styled(Link)`
   display: block;
   color: inherit;
   text-decoration: none;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  &:hover {
+    transform: translateY(-6px);
+  }
   &:hover ${Cover} {
     transform: scale(1.05);
+  }
+  &:hover ${CoverFrame} {
+    box-shadow: 0 1rem 2rem -1rem rgba(236, 0, 140, 0.5);
   }
   &:hover h2 {
     color: ${colors.primaryText};
@@ -290,7 +298,7 @@ export const NextLink = styled(Link)`
   }
 `;
 
-export const CtaBar = styled.div`
+export const CtaBar = styled.div.attrs({ 'data-sr': '' })`
   margin-top: 5rem;
   text-align: center;
   p {

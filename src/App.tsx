@@ -6,6 +6,8 @@ import { ThemeModeProvider } from 'theme/ThemeMode';
 import Header from 'components/header/Header';
 import Loader from 'components/loader/Loader';
 import Analytics from 'components/analytics/Analytics';
+import ScrollReveal from 'components/motion/ScrollReveal';
+import ScrollProgress from 'components/motion/ScrollProgress';
 import Routes from './routes';
 
 /** How long the branded loader shows on first visit. */
@@ -59,6 +61,8 @@ const App = () => {
                 Skip to content
               </SkipLink>
               <Header />
+              <ScrollProgress />
+              <ScrollReveal />
               <Routes />
               <Analytics />
             </PageContainer>

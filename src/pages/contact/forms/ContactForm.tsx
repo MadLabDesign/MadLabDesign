@@ -2,6 +2,7 @@ import React, { FunctionComponent, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { Form } from 'antd';
 import { InputField, InputTextField } from 'components/Forms/Inputs';
+import DateInput from 'components/Forms/DateInput';
 import { Buttons } from 'components/buttons/Button';
 import { sendContactEmail, looksLikeSpam, MIN_FILL_MS } from 'lib/sendEmail';
 
@@ -10,7 +11,7 @@ import { contact, CONTACT_EMAIL, LINKEDIN_URL } from 'content/copy';
 export interface FieldConfig {
   name: string;
   label: string;
-  type?: 'text' | 'email' | 'textarea';
+  type?: 'text' | 'email' | 'tel' | 'textarea' | 'date';
   required?: boolean;
   maxLength?: number;
 }
@@ -144,12 +145,26 @@ const Field: FunctionComponent<{ field: FieldConfig }> = ({ field }) => {
     { max: maxLength || defaultMax },
   ];
   if (type === 'email') rules.push({ type: 'email' });
+  // Optional: only checked when something is typed. Allows +27 82 123 4567 and (021) 123 4567.
+  if (type === 'tel') {
+    rules.push({
+      pattern: /^[+(]?[0-9][0-9\s().-]{5,19}$/,
+      message: 'Please enter a valid contact number',
+    });
+  }
   return (
     <Form.Item name={name} rules={rules}>
       {type === 'textarea' ? (
         <InputTextField placeholder={label.toUpperCase()} />
+      ) : type === 'date' ? (
+        <DateInput placeholder={label.toUpperCase()} maxLength={defaultMax} />
       ) : (
-        <InputField placeholder={label.toUpperCase()} />
+        <InputField
+          placeholder={label.toUpperCase()}
+          type={type === 'tel' ? 'tel' : undefined}
+          inputMode={type === 'tel' ? 'tel' : undefined}
+          autoComplete={type === 'tel' ? 'tel' : undefined}
+        />
       )}
     </Form.Item>
   );

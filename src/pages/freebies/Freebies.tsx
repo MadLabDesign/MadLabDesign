@@ -14,6 +14,8 @@ import {
 
 interface IFreebiesProps {}
 
+const isVideo = (src: string) => /\.(mp4|webm|mov)$/i.test(src);
+
 const Freebies: FunctionComponent<IFreebiesProps> = () => {
   const [previewing, setPreviewing] = useState<
     { src: string; title: string } | undefined
@@ -45,9 +47,26 @@ const Freebies: FunctionComponent<IFreebiesProps> = () => {
             <Grid>
               {freebies.map(item => (
                 <DownloadCard key={item.title}>
-                  {item.preview && (
-                    <img src={item.preview} alt={item.title} loading="lazy" />
-                  )}
+                  {item.preview &&
+                    (isVideo(item.preview) ? (
+                      <span className="thumb video-thumb">
+                        <video
+                          src={`${item.preview}#t=0.1`}
+                          preload="metadata"
+                          muted
+                          playsInline
+                          aria-label={`${item.title} (video)`}
+                        />
+                      </span>
+                    ) : (
+                      <span className="thumb">
+                        <img
+                          src={item.preview}
+                          alt={item.title}
+                          loading="lazy"
+                        />
+                      </span>
+                    ))}
                   <small>{item.type}</small>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
@@ -82,7 +101,19 @@ const Freebies: FunctionComponent<IFreebiesProps> = () => {
           aria-label={`${previewing.title} preview`}
           onClick={() => setPreviewing(undefined)}
         >
-          <img src={previewing.src} alt={previewing.title} />
+          {isVideo(previewing.src) ? (
+            <video
+              src={previewing.src}
+              controls
+              autoPlay
+              loop
+              playsInline
+              aria-label={previewing.title}
+              onClick={event => event.stopPropagation()}
+            />
+          ) : (
+            <img src={previewing.src} alt={previewing.title} />
+          )}
           <CopyButton type="button" autoFocus>
             Close
           </CopyButton>

@@ -37,9 +37,9 @@ const Privacy: FunctionComponent = () => {
           <h3>1. Contact form</h3>
           <p>
             If you use the contact form, I collect what you type in: your name,
-            email address, and optional details such as your company, job title,
-            website, start date and message. I use it only to reply to you and
-            to discuss the project or role you asked about. The form is
+            email address, and optional details such as your company, contact
+            number, website, start date and message. I use it only to reply to
+            you and to discuss the project or role you asked about. The form is
             delivered to my inbox by Web3Forms, which processes the message on
             my behalf.
           </p>
@@ -89,10 +89,10 @@ const Privacy: FunctionComponent = () => {
           <h2>Who I share it with</h2>
           <p>
             Only the service providers named above (Web3Forms for the contact
-            form, Google for analytics). I do not sell your
-            information or use it for marketing. These providers may process
-            data on servers outside South Africa. Where that happens, I rely on
-            them to protect it to a standard that is comparable to POPIA.
+            form, Google for analytics). I do not sell your information or use
+            it for marketing. These providers may process data on servers
+            outside South Africa. Where that happens, I rely on them to protect
+            it to a standard that is comparable to POPIA.
           </p>
 
           <h2>How long I keep it</h2>
