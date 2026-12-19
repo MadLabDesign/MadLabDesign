@@ -8,6 +8,7 @@ import {
   pages,
   withSiteName,
   pageUrl,
+  SITE_URL,
   SITE_NAME,
   breadcrumbJsonLd,
   blogPostingJsonLd,
@@ -99,7 +100,7 @@ const readPosts = (root: string): RouteMeta[] => {
 };
 
 /** Breadcrumbs for every inner page, plus BlogPosting for posts */
-const pageJsonLd = (route: RouteMeta): object[] => {
+const pageJsonLd = (route: RouteMeta, posts: NoscriptPost[]): object[] => {
   if (route.path === '/' || route.noindex) return [];
   const parts = route.path.split('/').filter(Boolean);
   const section = parts[0];
@@ -119,6 +120,54 @@ const pageJsonLd = (route: RouteMeta): object[] => {
       path: route.path,
     });
   const data: object[] = [];
+  const person = { '@id': `${SITE_URL}/#blaine` };
+  const base = {
+    '@context': 'https://schema.org',
+    url: pageUrl(route.path),
+    name: route.title,
+    description: route.description,
+    inLanguage: 'en-ZA',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+  };
+  // Tells AI search engines and crawlers what kind of page this is, and who it is about
+  if (route.path === '/about')
+    data.push({ ...base, '@type': 'ProfilePage', mainEntity: person });
+  if (route.path === '/contact') data.push({ ...base, '@type': 'ContactPage' });
+  if (route.path === '/work')
+    data.push({
+      ...base,
+      '@type': 'CollectionPage',
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: caseStudies.map((study, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          url: pageUrl(`/work/${study.slug}`),
+          name: study.title,
+        })),
+      },
+    });
+  if (route.path === '/blog')
+    data.push({
+      ...base,
+      '@type': 'Blog',
+      author: person,
+      blogPost: posts.map(post => ({
+        '@type': 'BlogPosting',
+        headline: post.title,
+        url: pageUrl(`/blog/${post.slug}`),
+        datePublished: post.date,
+      })),
+    });
+  if (route.path.indexOf('/work/') === 0)
+    data.push({
+      ...base,
+      '@type': 'Article',
+      headline: route.crumb || route.title,
+      author: person,
+      about: route.description,
+      mainEntityOfPage: pageUrl(route.path),
+    });
   if (route.post)
     data.push(
       blogPostingJsonLd({
@@ -161,7 +210,7 @@ const renderRoute = (
       h.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`),
     // Structured data in the static HTML, so crawlers do not need to run JavaScript
     (h: string) => {
-      const data = pageJsonLd(route);
+      const data = pageJsonLd(route, posts);
       if (!data.length) return h;
       const json = JSON.stringify(data.length === 1 ? data[0] : data).replace(
         /</g,
@@ -244,6 +293,34 @@ const siteSetup = (): Plugin => ({
       path.join(dir, 'sitemap.xml'),
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
     );
+
+    // llms.txt: a short, plain-text guide to the site for AI assistants and
+    // AI search engines (see llmstxt.org). Built from the same data as the pages.
+    const line = (r: RouteMeta, title: string) =>
+      `- [${title}](${pageUrl(r.path)}): ${r.description}`;
+    const llms = [
+      `# ${SITE_NAME}`,
+      '',
+      '> Portfolio and blog of Blaine Lingard, a senior front-end engineer and UX/UI designer based in Cape Town, South Africa. 15+ years building e-commerce products with React, Next.js and TypeScript.',
+      '',
+      '## Main pages',
+      ...routes
+        .filter(r => !r.noindex && !r.post && r.path.indexOf('/work/') !== 0)
+        .map(r => line(r, r.title.replace(/ \| MadLab Design$/, ''))),
+      '',
+      '## Case studies',
+      ...routes
+        .filter(r => r.path.indexOf('/work/') === 0)
+        .map(r => line(r, r.crumb || r.title)),
+      '',
+      '## Blog posts',
+      ...routes.filter(r => r.post).map(r => line(r, (r.post as NoscriptPost).title)),
+      '',
+      '## Contact',
+      '- hello@madlab.design',
+      '',
+    ].join('\n');
+    fs.writeFileSync(path.join(dir, 'llms.txt'), llms);
 
     // RSS feed of the blog, newest first
     const feedPosts = routes
