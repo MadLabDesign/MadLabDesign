@@ -279,3 +279,33 @@ export const ShareBar = styled.div`
     }
   }
 `;
+
+export const RelatedWork = styled.aside`
+  margin-top: 3.5rem;
+  padding: 1.5rem;
+  border: 1px solid ${colors.secondary};
+  p {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2rem;
+    color: ${colors.whiteLight};
+    margin: 0 0 0.6rem;
+  }
+  a {
+    display: block;
+    color: ${colors.white};
+    font-size: 1.2rem;
+    line-height: 1.4;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  a:hover,
+  a:focus-visible {
+    color: ${colors.primaryText};
+  }
+  span {
+    display: block;
+    margin-top: 0.5rem;
+    color: ${colors.whiteLight};
+  }
+`;

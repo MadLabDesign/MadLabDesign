@@ -3,6 +3,7 @@ title: How I cut page load time from about 4s to about 1.5s
 date: 2026-12-16
 summary: A new front-end architecture for a busy e-commerce site with millions of visitors a month took the average page load from about 4 seconds to about 1.5.
 tags: performance, e-commerce
+case: onedayonly-frontend-architecture
 ---
 
 On a busy e-commerce site, shoppers decide fast. Offers can be time-limited, so every second a page spends loading is a second someone can spend deciding to go elsewhere. That was the situation on a platform with millions of visitors a month, and it is why page speed became the most important thing I worked on.

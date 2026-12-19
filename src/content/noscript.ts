@@ -12,6 +12,7 @@ export interface NoscriptPost {
   title: string;
   date: string;
   summary: string;
+  caseStudy?: string;
   body: string;
 }
 
@@ -53,6 +54,15 @@ export const markdownToHtml = (md: string) =>
       return `<p>${inline(lines.join(' '))}</p>`;
     })
     .join('\n');
+
+const relatedCase = (slug?: string) => {
+  const study = caseStudies.find(c => c.slug === slug);
+  return study
+    ? `<p>Related case study: <a href="/work/${study.slug}">${esc(
+        study.title,
+      )}</a></p>`
+    : '';
+};
 
 const nav = `<nav>
 <a href="/">Home</a> · <a href="/work">Work</a> · <a href="/about">About</a> · <a href="/blog">Blog</a> · <a href="/freebies">Freebies</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a>
@@ -129,8 +139,9 @@ ${c.metrics.length
     const post = posts.find(p => `/blog/${p.slug}` === path);
     if (!post) return '';
     return `<h1>${esc(post.title)}</h1>
-<p>Written by Blaine Lingard · ${esc(post.date)}</p>
-${markdownToHtml(post.body)}`;
+<p>Blaine Lingard · ${esc(post.date)}</p>
+${markdownToHtml(post.body)}
+${relatedCase(post.caseStudy)}`;
   }
   if (path === '/freebies') {
     return `<h1>Freebies</h1>

@@ -87,6 +87,7 @@ const readPosts = (root: string): RouteMeta[] => {
           title: meta.title || slug,
           date: meta.date || '',
           summary: meta.summary || '',
+          caseStudy: meta.case || undefined,
           body: (raw.match(/^---\s*\r?\n[\s\S]*?\r?\n---\s*\r?\n?([\s\S]*)$/) || [
             '',
             raw,

@@ -13,6 +13,7 @@ import { Buttons } from '../../components/buttons/Button';
 import Listen from 'components/listen/Listen';
 import { WorkPage, Inner, BackLink, CtaBar } from '../work/Work.style';
 import { loadPosts, formatDate, Post } from 'lib/posts';
+import { caseStudies } from 'content/caseStudies';
 import {
   PostMeta,
   Article,
@@ -20,6 +21,7 @@ import {
   Prose,
   DraftBadge,
   ShareBar,
+  RelatedWork,
 } from './Blog.style';
 
 // Solid icons, drawn on a 24px grid
@@ -56,6 +58,7 @@ const BlogPost: FunctionComponent<RouteComponentProps<{ slug: string }>> = ({
 
   if (posts && !post) return <Redirect to="/blog" />;
 
+  const study = post && caseStudies.find(c => c.slug === post.caseStudy);
   const url = post ? pageUrl(`/blog/${post.slug}`) : '';
   const shareLinks = post
     ? [
@@ -120,7 +123,7 @@ const BlogPost: FunctionComponent<RouteComponentProps<{ slug: string }>> = ({
         {post && (
           <Article>
             <PostMeta>
-              <span>Written by Blaine Lingard</span>
+              <span>Blaine Lingard</span>
               <span>{formatDate(post.date)}</span>
               <span>{post.readingMinutes} min read</span>
               {post.tags.length > 0 && <span>{post.tags.join(', ')}</span>}
@@ -135,6 +138,13 @@ const BlogPost: FunctionComponent<RouteComponentProps<{ slug: string }>> = ({
                 {post.body}
               </ReactMarkdown>
             </Prose>
+            {study && (
+              <RelatedWork aria-label="Related case study">
+                <p>Related case study</p>
+                <Link to={`/work/${study.slug}`}>{study.title}</Link>
+                <span>{study.summary}</span>
+              </RelatedWork>
+            )}
             <ShareBar aria-label="Share this article">
               <p>Share</p>
               {shareLinks.map(link => (
