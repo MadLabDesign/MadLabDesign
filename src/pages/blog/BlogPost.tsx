@@ -120,6 +120,7 @@ const BlogPost: FunctionComponent<RouteComponentProps<{ slug: string }>> = ({
         {post && (
           <Article>
             <PostMeta>
+              <span>Written by Blaine Lingard</span>
               <span>{formatDate(post.date)}</span>
               <span>{post.readingMinutes} min read</span>
               {post.tags.length > 0 && <span>{post.tags.join(', ')}</span>}

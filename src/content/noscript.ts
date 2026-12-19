@@ -129,7 +129,7 @@ ${c.metrics.length
     const post = posts.find(p => `/blog/${p.slug}` === path);
     if (!post) return '';
     return `<h1>${esc(post.title)}</h1>
-<p>${esc(post.date)}</p>
+<p>Written by Blaine Lingard · ${esc(post.date)}</p>
 ${markdownToHtml(post.body)}`;
   }
   if (path === '/freebies') {
