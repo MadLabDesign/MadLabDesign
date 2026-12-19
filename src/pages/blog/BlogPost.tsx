@@ -1,6 +1,11 @@
 import React, { FunctionComponent, useEffect, useState } from 'react';
 import Seo from 'components/seo/Seo';
-import { withSiteName, pageUrl } from 'content/seo';
+import {
+  withSiteName,
+  pageUrl,
+  blogPostingJsonLd,
+  breadcrumbJsonLd,
+} from 'content/seo';
 import { Link, Redirect, RouteComponentProps } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -100,15 +105,14 @@ const BlogPost: FunctionComponent<RouteComponentProps<{ slug: string }>> = ({
           path={`/blog/${post.slug}`}
           type="article"
           noindex={post.draft}
-          jsonLd={{
-            '@context': 'https://schema.org',
-            '@type': 'BlogPosting',
-            headline: post.title,
-            description: post.summary,
-            datePublished: post.date,
-            author: { '@type': 'Person', name: 'Blaine Lingard' },
-            mainEntityOfPage: pageUrl(`/blog/${post.slug}`),
-          }}
+          jsonLd={[
+            blogPostingJsonLd(post),
+            breadcrumbJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'Blog', path: '/blog' },
+              { name: post.title, path: `/blog/${post.slug}` },
+            ]),
+          ]}
         />
       )}
       <Inner>

@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useEffect } from 'react';
 import Seo from 'components/seo/Seo';
 import CountUp from 'components/motion/CountUp';
-import { withSiteName } from 'content/seo';
+import { withSiteName, breadcrumbJsonLd } from 'content/seo';
 import {
   Link,
   Redirect,
@@ -56,6 +56,11 @@ const CaseStudy: FunctionComponent<RouteComponentProps<{ slug: string }>> = ({
         description={study.summary}
         path={`/work/${study.slug}`}
         type="article"
+        jsonLd={breadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Work', path: '/work' },
+          { name: study.title, path: `/work/${study.slug}` },
+        ])}
       />
       <Inner>
         <BackLink to="/work">← All work</BackLink>

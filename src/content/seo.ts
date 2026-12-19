@@ -79,3 +79,41 @@ export const pages: PageMeta[] = [
 
 export const findPage = (path: string) =>
   pages.find(page => page.path === path);
+
+/** Breadcrumb trail for schema.org, e.g. Home > Blog > Post title */
+export function breadcrumbJsonLd(
+  trail: { name: string; path: string }[],
+): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: pageUrl(item.path),
+    })),
+  };
+}
+
+/** BlogPosting schema, shared by the page (Seo) and the static build */
+export function blogPostingJsonLd(post: {
+  slug: string;
+  title: string;
+  summary: string;
+  date: string;
+}): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.summary,
+    datePublished: post.date,
+    dateModified: post.date,
+    image: `${SITE_URL}${OG_IMAGE}`,
+    inLanguage: 'en-ZA',
+    author: { '@type': 'Person', '@id': `${SITE_URL}/#blaine`, name: 'Blaine Lingard' },
+    publisher: { '@type': 'Person', '@id': `${SITE_URL}/#blaine`, name: 'Blaine Lingard' },
+    mainEntityOfPage: pageUrl(`/blog/${post.slug}`),
+  };
+}

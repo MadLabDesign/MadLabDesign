@@ -4,7 +4,14 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
-import { pages, withSiteName, pageUrl } from './src/content/seo';
+import {
+  pages,
+  withSiteName,
+  pageUrl,
+  SITE_NAME,
+  breadcrumbJsonLd,
+  blogPostingJsonLd,
+} from './src/content/seo';
 import { caseStudies } from './src/content/caseStudies';
 import { noscriptHtml, NoscriptPost } from './src/content/noscript';
 
@@ -46,6 +53,8 @@ interface RouteMeta {
   noindex?: boolean;
   type?: 'website' | 'article';
   lastmod?: string;
+  /** Name used in the breadcrumb trail (defaults to the page title) */
+  crumb?: string;
   /** Post body, used for the no-JavaScript copy */
   post?: NoscriptPost;
 }
@@ -88,6 +97,40 @@ const readPosts = (root: string): RouteMeta[] => {
     .filter(post => !post.draft);
 };
 
+/** Breadcrumbs for every inner page, plus BlogPosting for posts */
+const pageJsonLd = (route: RouteMeta): object[] => {
+  if (route.path === '/' || route.noindex) return [];
+  const parts = route.path.split('/').filter(Boolean);
+  const section = parts[0];
+  const names: Record<string, string> = {
+    work: 'Work',
+    blog: 'Blog',
+    about: 'About',
+    freebies: 'Freebies',
+    contact: 'Contact',
+    privacy: 'Privacy',
+  };
+  const trail = [{ name: 'Home', path: '/' }];
+  if (names[section]) trail.push({ name: names[section], path: `/${section}` });
+  if (parts.length > 1)
+    trail.push({
+      name: route.post ? route.post.title : route.crumb || route.title,
+      path: route.path,
+    });
+  const data: object[] = [];
+  if (route.post)
+    data.push(
+      blogPostingJsonLd({
+        slug: route.post.slug,
+        title: route.post.title,
+        summary: route.post.summary,
+        date: route.post.date,
+      }),
+    );
+  data.push(breadcrumbJsonLd(trail));
+  return data;
+};
+
 /** Swap the page-specific tags in the built index.html */
 const renderRoute = (
   html: string,
@@ -115,6 +158,19 @@ const renderRoute = (
     meta('name="twitter:description"', description),
     (h: string) =>
       h.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`),
+    // Structured data in the static HTML, so crawlers do not need to run JavaScript
+    (h: string) => {
+      const data = pageJsonLd(route);
+      if (!data.length) return h;
+      const json = JSON.stringify(data.length === 1 ? data[0] : data).replace(
+        /</g,
+        '\\u003c',
+      );
+      return h.replace(
+        '</head>',
+        `  <script type="application/ld+json" id="page-jsonld">${json}</script>\n</head>`,
+      );
+    },
     // The page's own copy, readable without JavaScript
     (h: string) =>
       h.replace(/<noscript>[\s\S]*?<\/noscript>/, () =>
@@ -154,6 +210,7 @@ const siteSetup = (): Plugin => ({
         path: `/work/${study.slug}`,
         title: withSiteName(study.title),
         description: study.summary,
+        crumb: study.title,
         type: 'article' as const,
       })),
       ...readPosts(resolved.root),
@@ -185,6 +242,29 @@ const siteSetup = (): Plugin => ({
     fs.writeFileSync(
       path.join(dir, 'sitemap.xml'),
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+    );
+
+    // RSS feed of the blog, newest first
+    const feedPosts = routes
+      .filter(r => r.post)
+      .sort((a, b) => (b.lastmod || '').localeCompare(a.lastmod || ''));
+    const item = (r: RouteMeta) =>
+      `  <item>\n    <title>${escapeHtml(
+        (r.post as NoscriptPost).title,
+      )}</title>\n    <link>${pageUrl(r.path)}</link>\n    <guid>${pageUrl(
+        r.path,
+      )}</guid>\n    <pubDate>${new Date(
+        r.lastmod || today,
+      ).toUTCString()}</pubDate>\n    <description>${escapeHtml(
+        r.description,
+      )}</description>\n  </item>`;
+    fs.writeFileSync(
+      path.join(dir, 'feed.xml'),
+      `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n<channel>\n  <title>${SITE_NAME} Blog</title>\n  <link>${pageUrl(
+        '/blog',
+      )}</link>\n  <description>Short write-ups on design, front-end code and building for e-commerce.</description>\n  <language>en-za</language>\n${feedPosts
+        .map(item)
+        .join('\n')}\n</channel>\n</rss>\n`,
     );
 
     // The host does not compress files on the fly, so write .gz and .br copies
