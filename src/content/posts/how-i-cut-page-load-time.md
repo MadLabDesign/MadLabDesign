@@ -3,6 +3,7 @@ title: How I cut page load time from about 4s to about 1.5s
 date: 2026-12-16
 summary: A new front-end architecture for a busy e-commerce site with millions of visitors a month took the average page load from about 4 seconds to about 1.5.
 tags: performance, e-commerce
+case: onedayonly-frontend-architecture
 ---
 
 On a busy e-commerce site, shoppers decide fast. Offers can be time-limited, so every second a page spends loading is a second someone can spend deciding to go elsewhere. That was the situation on a platform with millions of visitors a month, and it is why page speed became the most important thing I worked on.
@@ -13,7 +14,7 @@ The site worked, but it felt slower than it should have, and it was getting hard
 
 ## The approach
 
-I led the front-end technical decisions and created a new architecture and framework for the website. The goal had two halves that depend on each other: make the pages faster, and make the code something the team could keep building on without undoing the gains.
+I led the front-end technical decisions and created a new architecture and framework for the website (the [full case study](/work/onedayonly-frontend-architecture) has the detail). The goal had two halves that depend on each other: make the pages faster, and make the code something the team could keep building on without undoing the gains.
 
 Speed that only lasts until the next release is not really speed, so the architecture came with structure the whole team could follow, not just a one-off clean-up.
 
@@ -32,3 +33,5 @@ The average page load went from about 4 seconds to about 1.5 seconds, on a platf
 ## What I took from it
 
 Performance is not a one-time task. The architecture got the numbers down, but the review and release process is what keeps them there. If I started again, I would treat both as one project from day one.
+
+Want the full story? Read the [OneDayOnly front-end architecture case study](/work/onedayonly-frontend-architecture), or see [all my work](/work).

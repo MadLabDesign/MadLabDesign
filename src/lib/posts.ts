@@ -7,6 +7,7 @@
 //   date: 2026-01-31
 //   summary: One sentence shown on the blog list and in link previews.
 //   tags: performance, react
+//   case: my-case-study-slug   <- optional. Shows a link to that case study.
 //   draft: true        <- optional. Drafts only show in development.
 //   ---
 //
@@ -19,6 +20,8 @@ export interface Post {
   summary: string;
   tags: string[];
   draft: boolean;
+  /** Slug of a related case study, from the "case:" header */
+  caseStudy?: string;
   body: string;
   readingMinutes: number;
 }
@@ -53,6 +56,7 @@ const parse = (slug: string, raw: string): Post => {
       .map(tag => tag.trim())
       .filter(Boolean),
     draft: meta.draft === 'true',
+    caseStudy: meta.case || undefined,
     body,
     readingMinutes: Math.max(1, Math.round(words / 220)),
   };

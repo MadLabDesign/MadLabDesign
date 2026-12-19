@@ -4,7 +4,15 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
-import { pages, withSiteName, pageUrl } from './src/content/seo';
+import {
+  pages,
+  withSiteName,
+  pageUrl,
+  SITE_URL,
+  SITE_NAME,
+  breadcrumbJsonLd,
+  blogPostingJsonLd,
+} from './src/content/seo';
 import { caseStudies } from './src/content/caseStudies';
 import { noscriptHtml, NoscriptPost } from './src/content/noscript';
 
@@ -46,6 +54,8 @@ interface RouteMeta {
   noindex?: boolean;
   type?: 'website' | 'article';
   lastmod?: string;
+  /** Name used in the breadcrumb trail (defaults to the page title) */
+  crumb?: string;
   /** Post body, used for the no-JavaScript copy */
   post?: NoscriptPost;
 }
@@ -78,6 +88,7 @@ const readPosts = (root: string): RouteMeta[] => {
           title: meta.title || slug,
           date: meta.date || '',
           summary: meta.summary || '',
+          caseStudy: meta.case || undefined,
           body: (raw.match(/^---\s*\r?\n[\s\S]*?\r?\n---\s*\r?\n?([\s\S]*)$/) || [
             '',
             raw,
@@ -86,6 +97,88 @@ const readPosts = (root: string): RouteMeta[] => {
       };
     })
     .filter(post => !post.draft);
+};
+
+/** Breadcrumbs for every inner page, plus BlogPosting for posts */
+const pageJsonLd = (route: RouteMeta, posts: NoscriptPost[]): object[] => {
+  if (route.path === '/' || route.noindex) return [];
+  const parts = route.path.split('/').filter(Boolean);
+  const section = parts[0];
+  const names: Record<string, string> = {
+    work: 'Work',
+    blog: 'Blog',
+    about: 'About',
+    freebies: 'Freebies',
+    contact: 'Contact',
+    privacy: 'Privacy',
+  };
+  const trail = [{ name: 'Home', path: '/' }];
+  if (names[section]) trail.push({ name: names[section], path: `/${section}` });
+  if (parts.length > 1)
+    trail.push({
+      name: route.post ? route.post.title : route.crumb || route.title,
+      path: route.path,
+    });
+  const data: object[] = [];
+  const person = { '@id': `${SITE_URL}/#blaine` };
+  const base = {
+    '@context': 'https://schema.org',
+    url: pageUrl(route.path),
+    name: route.title,
+    description: route.description,
+    inLanguage: 'en-ZA',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+  };
+  // Tells AI search engines and crawlers what kind of page this is, and who it is about
+  if (route.path === '/about')
+    data.push({ ...base, '@type': 'ProfilePage', mainEntity: person });
+  if (route.path === '/contact') data.push({ ...base, '@type': 'ContactPage' });
+  if (route.path === '/work')
+    data.push({
+      ...base,
+      '@type': 'CollectionPage',
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: caseStudies.map((study, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          url: pageUrl(`/work/${study.slug}`),
+          name: study.title,
+        })),
+      },
+    });
+  if (route.path === '/blog')
+    data.push({
+      ...base,
+      '@type': 'Blog',
+      author: person,
+      blogPost: posts.map(post => ({
+        '@type': 'BlogPosting',
+        headline: post.title,
+        url: pageUrl(`/blog/${post.slug}`),
+        datePublished: post.date,
+      })),
+    });
+  if (route.path.indexOf('/work/') === 0)
+    data.push({
+      ...base,
+      '@type': 'Article',
+      headline: route.crumb || route.title,
+      author: person,
+      about: route.description,
+      mainEntityOfPage: pageUrl(route.path),
+    });
+  if (route.post)
+    data.push(
+      blogPostingJsonLd({
+        slug: route.post.slug,
+        title: route.post.title,
+        summary: route.post.summary,
+        date: route.post.date,
+      }),
+    );
+  data.push(breadcrumbJsonLd(trail));
+  return data;
 };
 
 /** Swap the page-specific tags in the built index.html */
@@ -115,6 +208,19 @@ const renderRoute = (
     meta('name="twitter:description"', description),
     (h: string) =>
       h.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`),
+    // Structured data in the static HTML, so crawlers do not need to run JavaScript
+    (h: string) => {
+      const data = pageJsonLd(route, posts);
+      if (!data.length) return h;
+      const json = JSON.stringify(data.length === 1 ? data[0] : data).replace(
+        /</g,
+        '\\u003c',
+      );
+      return h.replace(
+        '</head>',
+        `  <script type="application/ld+json" id="page-jsonld">${json}</script>\n</head>`,
+      );
+    },
     // The page's own copy, readable without JavaScript
     (h: string) =>
       h.replace(/<noscript>[\s\S]*?<\/noscript>/, () =>
@@ -154,6 +260,7 @@ const siteSetup = (): Plugin => ({
         path: `/work/${study.slug}`,
         title: withSiteName(study.title),
         description: study.summary,
+        crumb: study.title,
         type: 'article' as const,
       })),
       ...readPosts(resolved.root),
@@ -185,6 +292,57 @@ const siteSetup = (): Plugin => ({
     fs.writeFileSync(
       path.join(dir, 'sitemap.xml'),
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+    );
+
+    // llms.txt: a short, plain-text guide to the site for AI assistants and
+    // AI search engines (see llmstxt.org). Built from the same data as the pages.
+    const line = (r: RouteMeta, title: string) =>
+      `- [${title}](${pageUrl(r.path)}): ${r.description}`;
+    const llms = [
+      `# ${SITE_NAME}`,
+      '',
+      '> Portfolio and blog of Blaine Lingard, a senior front-end engineer and UX/UI designer based in Cape Town, South Africa. 15+ years building e-commerce products with React, Next.js and TypeScript.',
+      '',
+      '## Main pages',
+      ...routes
+        .filter(r => !r.noindex && !r.post && r.path.indexOf('/work/') !== 0)
+        .map(r => line(r, r.title.replace(/ \| MadLab Design$/, ''))),
+      '',
+      '## Case studies',
+      ...routes
+        .filter(r => r.path.indexOf('/work/') === 0)
+        .map(r => line(r, r.crumb || r.title)),
+      '',
+      '## Blog posts',
+      ...routes.filter(r => r.post).map(r => line(r, (r.post as NoscriptPost).title)),
+      '',
+      '## Contact',
+      '- hello@madlab.design',
+      '',
+    ].join('\n');
+    fs.writeFileSync(path.join(dir, 'llms.txt'), llms);
+
+    // RSS feed of the blog, newest first
+    const feedPosts = routes
+      .filter(r => r.post)
+      .sort((a, b) => (b.lastmod || '').localeCompare(a.lastmod || ''));
+    const item = (r: RouteMeta) =>
+      `  <item>\n    <title>${escapeHtml(
+        (r.post as NoscriptPost).title,
+      )}</title>\n    <link>${pageUrl(r.path)}</link>\n    <guid>${pageUrl(
+        r.path,
+      )}</guid>\n    <pubDate>${new Date(
+        r.lastmod || today,
+      ).toUTCString()}</pubDate>\n    <description>${escapeHtml(
+        r.description,
+      )}</description>\n  </item>`;
+    fs.writeFileSync(
+      path.join(dir, 'feed.xml'),
+      `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n<channel>\n  <title>${SITE_NAME} Blog</title>\n  <link>${pageUrl(
+        '/blog',
+      )}</link>\n  <description>Short write-ups on design, front-end code and building for e-commerce.</description>\n  <language>en-za</language>\n${feedPosts
+        .map(item)
+        .join('\n')}\n</channel>\n</rss>\n`,
     );
 
     // The host does not compress files on the fly, so write .gz and .br copies

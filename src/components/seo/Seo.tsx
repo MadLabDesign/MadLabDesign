@@ -9,7 +9,7 @@ interface Props {
   type?: 'website' | 'article';
   noindex?: boolean;
   /** Optional schema.org structured data for this page */
-  jsonLd?: object;
+  jsonLd?: object | object[];
 }
 
 const upsert = (selector: string, create: () => HTMLElement) => {
@@ -69,13 +69,16 @@ const Seo: FunctionComponent<Props> = ({
 
   useEffect(() => {
     if (!json) return;
+    // Replace the copy written into the static HTML so it is not listed twice
+    const old = document.getElementById('page-jsonld');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
     const script = document.createElement('script');
     script.type = 'application/ld+json';
     script.id = 'page-jsonld';
     script.text = json;
     document.head.appendChild(script);
     return () => {
-      document.head.removeChild(script);
+      if (script.parentNode) script.parentNode.removeChild(script);
     };
   }, [json]);
 

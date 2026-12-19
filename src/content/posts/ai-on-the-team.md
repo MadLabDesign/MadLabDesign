@@ -3,6 +3,7 @@ title: AI writes more of the code now. I still own every line.
 date: 2026-12-16T15:00:00+02:00
 summary: AI made the typing faster, not the thinking optional. How planning, written rules and hard review keep AI-assisted code from turning into a mess.
 tags: AI, code review, process
+case: onedayonly-frontend-architecture
 ---
 
 A year ago, most of my day was spent writing code. Today, a good share of the first draft comes from an AI assistant. That sounds like the developer's job got smaller. In practice it got bigger, and it moved.
@@ -61,3 +62,5 @@ I still write code every day. But the job looks more like this now:
 5. Make sure a human understands every line before it ships.
 
 AI made the team faster. Planning, rules and review are what keep that speed from turning into a mess you pay for later.
+
+The planning, review and release process this builds on is part of the [OneDayOnly front-end architecture case study](/work/onedayonly-frontend-architecture).
