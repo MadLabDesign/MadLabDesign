@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 610" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<title id="t">Git merge versus git rebase</title>
+<desc id="d">Three commit graphs. Before: feature and main have diverged. After merge: a merge commit joins both histories and the feature commits are unchanged. After rebase: the feature commits are replayed on top of main as new commits with new hashes, and the old ones are orphaned.</desc>
+<rect x="1" y="1" width="798" height="608" rx="14" fill="#fff" stroke="#e2e8f0" stroke-width="2"/>
+<text x="28" y="34" font-size="20" font-weight="700" fill="#0f172a">1. Before</text><text x="28" y="56" font-size="14" fill="#475569">feature and main have diverged from commit E</text>
+<line x1="170" y1="150" x2="260" y2="95" stroke="#0d9488" stroke-width="3"/>
+<line x1="260" y1="95" x2="350" y2="95" stroke="#0d9488" stroke-width="3"/>
+<line x1="350" y1="95" x2="440" y2="95" stroke="#0d9488" stroke-width="3"/>
+<line x1="80" y1="150" x2="170" y2="150" stroke="#64748b" stroke-width="3"/>
+<line x1="170" y1="150" x2="260" y2="150" stroke="#64748b" stroke-width="3"/>
+<line x1="260" y1="150" x2="350" y2="150" stroke="#64748b" stroke-width="3"/>
+<circle cx="80" cy="150" r="17" fill="#64748b"/><text x="80" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">D</text>
+<circle cx="170" cy="150" r="17" fill="#64748b"/><text x="170" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">E</text>
+<circle cx="260" cy="150" r="17" fill="#64748b"/><text x="260" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">F</text>
+<circle cx="350" cy="150" r="17" fill="#64748b"/><text x="350" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">G</text>
+<rect x="324.0" y="176" width="52" height="22" rx="11" fill="#64748b"/><text x="350" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">main</text>
+<circle cx="260" cy="95" r="17" fill="#0d9488"/><text x="260" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">A</text>
+<circle cx="350" cy="95" r="17" fill="#0d9488"/><text x="350" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">B</text>
+<circle cx="440" cy="95" r="17" fill="#0d9488"/><text x="440" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">C</text>
+<rect x="402.0" y="49" width="76" height="22" rx="11" fill="#0d9488"/><text x="440" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">feature</text>
+<text x="28" y="234" font-size="20" font-weight="700" fill="#0f172a">2. git merge main</text><text x="28" y="256" font-size="14" fill="#475569">A new merge commit M joins both histories. A, B and C are untouched.</text>
+<line x1="170" y1="350" x2="260" y2="295" stroke="#0d9488" stroke-width="3"/>
+<line x1="260" y1="295" x2="350" y2="295" stroke="#0d9488" stroke-width="3"/>
+<line x1="350" y1="295" x2="440" y2="295" stroke="#0d9488" stroke-width="3"/>
+<line x1="440" y1="295" x2="560" y2="325" stroke="#7c3aed" stroke-width="3"/>
+<line x1="350" y1="350" x2="560" y2="325" stroke="#7c3aed" stroke-width="3"/>
+<line x1="80" y1="350" x2="170" y2="350" stroke="#64748b" stroke-width="3"/>
+<line x1="170" y1="350" x2="260" y2="350" stroke="#64748b" stroke-width="3"/>
+<line x1="260" y1="350" x2="350" y2="350" stroke="#64748b" stroke-width="3"/>
+<circle cx="80" cy="350" r="17" fill="#64748b"/><text x="80" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">D</text>
+<circle cx="170" cy="350" r="17" fill="#64748b"/><text x="170" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">E</text>
+<circle cx="260" cy="350" r="17" fill="#64748b"/><text x="260" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">F</text>
+<circle cx="350" cy="350" r="17" fill="#64748b"/><text x="350" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">G</text>
+<rect x="324.0" y="376" width="52" height="22" rx="11" fill="#64748b"/><text x="350" y="392" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">main</text>
+<circle cx="260" cy="295" r="17" fill="#0d9488"/><text x="260" y="300" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">A</text>
+<circle cx="350" cy="295" r="17" fill="#0d9488"/><text x="350" y="300" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">B</text>
+<circle cx="440" cy="295" r="17" fill="#0d9488"/><text x="440" y="300" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">C</text>
+<circle cx="560" cy="325" r="17" fill="#7c3aed"/><text x="560" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">M</text>
+<rect x="522.0" y="280" width="76" height="22" rx="11" fill="#0d9488"/><text x="560" y="296" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">feature</text>
+<text x="640" y="330" font-size="13" fill="#475569">two parents,</text><text x="640" y="348" font-size="13" fill="#475569">same hashes</text>
+<text x="28" y="434" font-size="20" font-weight="700" fill="#0f172a">3. git rebase main</text><text x="28" y="456" font-size="14" fill="#475569">A, B and C are replayed on top of G. They become new commits: A′, B′, C′.</text>
+<line x1="170" y1="550" x2="260" y2="495" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 4"/>
+<line x1="260" y1="495" x2="350" y2="495" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 4"/>
+<line x1="350" y1="495" x2="440" y2="495" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 4"/>
+<line x1="350" y1="550" x2="530" y2="495" stroke="#ea580c" stroke-width="3"/>
+<line x1="530" y1="495" x2="620" y2="495" stroke="#ea580c" stroke-width="3"/>
+<line x1="620" y1="495" x2="710" y2="495" stroke="#ea580c" stroke-width="3"/>
+<line x1="80" y1="550" x2="170" y2="550" stroke="#64748b" stroke-width="3"/>
+<line x1="170" y1="550" x2="260" y2="550" stroke="#64748b" stroke-width="3"/>
+<line x1="260" y1="550" x2="350" y2="550" stroke="#64748b" stroke-width="3"/>
+<circle cx="80" cy="550" r="17" fill="#64748b"/><text x="80" y="555" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">D</text>
+<circle cx="170" cy="550" r="17" fill="#64748b"/><text x="170" y="555" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">E</text>
+<circle cx="260" cy="550" r="17" fill="#64748b"/><text x="260" y="555" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">F</text>
+<circle cx="350" cy="550" r="17" fill="#64748b"/><text x="350" y="555" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">G</text>
+<rect x="324.0" y="576" width="52" height="22" rx="11" fill="#64748b"/><text x="350" y="592" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">main</text>
+<circle cx="260" cy="495" r="17" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><text x="260" y="500" text-anchor="middle" font-size="14" font-weight="700" fill="#94a3b8">A</text>
+<circle cx="350" cy="495" r="17" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><text x="350" y="500" text-anchor="middle" font-size="14" font-weight="700" fill="#94a3b8">B</text>
+<circle cx="440" cy="495" r="17" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><text x="440" y="500" text-anchor="middle" font-size="14" font-weight="700" fill="#94a3b8">C</text>
+<circle cx="530" cy="495" r="17" fill="#ea580c"/><text x="530" y="500" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">A′</text>
+<circle cx="620" cy="495" r="17" fill="#ea580c"/><text x="620" y="500" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">B′</text>
+<circle cx="710" cy="495" r="17" fill="#ea580c"/><text x="710" y="500" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">C′</text>
+<text x="262" y="521" text-anchor="start" font-size="12" fill="#64748b">old commits, now orphaned</text>
+<rect x="672.0" y="449" width="76" height="22" rx="11" fill="#ea580c"/><text x="710" y="465" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">feature</text>
+</svg>
